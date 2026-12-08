@@ -71,7 +71,7 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework' ) ) :
 		 *
 		 * @var string
 		 */
-		const VERSION = '20261117.4';
+		const VERSION = '20261208';
 
 		/**
 		 *
@@ -784,7 +784,14 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework' ) ) :
 				$path
 			);
 
-			return $url;
+			/**
+			 * Filter the URL of the framework assets, for example if the framework is
+			 * loaded from a folder outside ABSPATH (vendor folder, symlink).
+			 *
+			 * @param string $url  The generated URL.
+			 * @param string $path The local path.
+			 */
+			return apply_filters( 'exopite_sof_url', $url, $path );
 		}
 
 		/**

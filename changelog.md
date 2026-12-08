@@ -1,5 +1,11 @@
 ### CHANGELOG
 
+= 20261208 - 2026-12-08 =
+* Fix: image field: no PHP warning and no broken preview if the saved image was deleted or is not in the media library (from PR #40)
+* Fix: TinyMCE editors inside groups get unique ids: two groups with the same editor field id, or two non-repeater groups with an editor, no longer collide (based on PR #40). Editors outside groups keep their ids.
+* New filter exopite_sof_url (url, path) for the URL of the framework assets (from PR #40)
+* Group field: optional 'class' adds extra classes to the group wrapper; fieldset field: optional 'options' => array( 'class' => ... ) adds extra classes to every column (from PR #40)
+
 = 20261117.4 - 2026-11-17 =
 * Can be installed and activated as a standalone plugin (exopite-simple-options.php), still works bundled
 * New example plugin (exopite-simple-options-example): options page with every field type, metabox and simple metabox (WordPress Plugin Boilerplate)

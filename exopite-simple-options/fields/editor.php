@@ -34,7 +34,14 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework_Field_editor' ) ) {
 				$classes[] = 'tinymce-js';
 				$classes   = implode( ' ', $classes );
 
-				echo '<textarea id="' . esc_attr( $this->field['id'] ) . '" name="' . $this->element_name() . '" class="' . esc_attr( $classes ) . '"' . $this->element_attributes() . '>' . esc_textarea( (string) $this->element_value() ) . '</textarea>';
+				// Group editors: derive the id from the field name, so the same field id in two
+				// groups gives two different ids. The group JS appends an index to this base.
+				$editor_id = trim( preg_replace( '/[^A-Za-z0-9_-]+/', '-', html_entity_decode( $this->element_name(), ENT_QUOTES ) ), '-' );
+				if ( '' === $editor_id ) {
+					$editor_id = $this->field['id'];
+				}
+
+				echo '<textarea id="' . esc_attr( $editor_id ) . '" name="' . $this->element_name() . '" class="' . esc_attr( $classes ) . '"' . $this->element_attributes() . '>' . esc_textarea( (string) $this->element_value() ) . '</textarea>';
 
 			} elseif ( 'trumbowyg' == $editor ) {
 

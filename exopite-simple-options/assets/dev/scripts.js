@@ -628,7 +628,13 @@ jQuery.fn.findExclude = function( selector, mask, result ) {
 
 		initTinyMCE: function() {
 			const plugin = this;
-			plugin.musterID = plugin.$element.find( '.exopite-sof-cloneable__muster .tinymce-js' ).first().attr( 'id' ) + '-';
+			// Repeater: base the ids on the template (muster) editor. Plain group: no muster,
+			// use the first editor of the group, otherwise every group would get "undefined-N".
+			let $muster = plugin.$element.find( '.exopite-sof-cloneable__muster .tinymce-js' ).first();
+			if ( !$muster.length ) {
+				$muster = plugin.$element.find( '.tinymce-js' ).first();
+			}
+			plugin.musterID = $muster.attr( 'id' ) + '-';
 
 			plugin.$element.find( '.tinymce-js' ).not( ':disabled' ).each( function( index, el ) {
 				$( this ).attr( 'id', plugin.musterID + index );

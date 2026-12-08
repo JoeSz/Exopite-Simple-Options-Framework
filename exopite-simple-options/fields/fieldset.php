@@ -67,6 +67,11 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework_Field_fieldset' ) ) {
 				$col_classes[] = 'exopite-sof-col-lg';
 			}
 
+			// Optional extra class(es) for every column: 'options' => array( 'class' => '...' ).
+			if ( ! empty( $this->field['options']['class'] ) && is_string( $this->field['options']['class'] ) ) {
+				$col_classes = array_merge( $col_classes, array_filter( array_map( 'sanitize_html_class', explode( ' ', $this->field['options']['class'] ) ) ) );
+			}
+
 			foreach ( $fields as $field ) {
 
 				echo '<div class="' . esc_attr( implode( ' ', $col_classes ) ) . '">';

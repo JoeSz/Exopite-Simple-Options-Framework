@@ -88,7 +88,14 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework_Field_image' ) ) {
 
 			if ( ! empty( $value ) ) {
 				$attachment = wp_get_attachment_image_src( $this->get_attachment_id( $value ), 'thumbnail' );
-				$preview    = $attachment[0];
+				// The attachment may be deleted or the URL may point outside the media library.
+				$preview = ( is_array( $attachment ) && ! empty( $attachment[0] ) ) ? $attachment[0] : '';
+			}
+
+			// No preview image: hide the preview box instead of showing a broken image.
+			// The markup stays, the media uploader JS fills it on select.
+			if ( '' === $preview ) {
+				$hidden = ' hidden';
 			}
 
 			echo '<div class="exopite-sof-media exopite-sof-image ' . esc_attr( $classes ) . '" ' . $this->element_attributes() . '>';

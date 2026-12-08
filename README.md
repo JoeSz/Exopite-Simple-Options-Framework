@@ -5,7 +5,7 @@ Lightweight, easy to use Option Framework for WordPress Plugins and Themes and a
 ## Fast, easy and lightweight option/metabox form generator.
 
 - Author: Joe Szalai and raoabid
-- Version: 20261117.4
+- Version: 20261208
 - Plugin URL: https://joe.szalai.org/exopite/exopite-simple-options-framework/
 - GitHub URL: https://github.com/JoeSz/Exopite-Simple-Options-Framework
 - Author URL: https://joe.szalai.org
@@ -378,6 +378,7 @@ $my_meta_options = get_post_meta( get_the_ID(), 'my-option-name', true ); // as 
 * exopite_sof_sanitize_value (value, config)
 * exopite_sof_add_field (output, field, config )
 * exopite_sof_meta_get_options (meta_options, unique, post_id )
+* exopite_sof_url (url, path) URL of the framework assets, e.g. if the framework is loaded from outside ABSPATH
 
 #### Actions
 * exopite_sof_do_save_options (valid, unique)

@@ -3,7 +3,7 @@
  * Plugin Name:       Exopite Simple Options Framework
  * Plugin URI:        https://github.com/JoeSz/Exopite-Simple-Options-Framework
  * Description:       Options page and metabox framework for other plugins and themes. Install it once, every plugin and theme on the site can use it. It can still be bundled into a plugin or theme instead.
- * Version:           20261117.4
+ * Version:           20261208
  * Requires at least: 5.0
  * Requires PHP:      8.2
  * Author:            Joe Szalai

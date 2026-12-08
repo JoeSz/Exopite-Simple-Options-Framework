@@ -147,6 +147,11 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework_Field_group' ) ) {
 				$classes[] = 'exopite-sof-accordion';
 			}
 
+			// Optional extra class(es) for the group wrapper: 'class' => '...'.
+			if ( ! empty( $this->field['class'] ) && is_string( $this->field['class'] ) ) {
+				$classes = array_merge( $classes, array_filter( array_map( 'sanitize_html_class', explode( ' ', $this->field['class'] ) ) ) );
+			}
+
 			echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '" data-limit="' . esc_attr( $limit ) . '">';
 
 			$wrapper_classes = array( 'exopite-sof-accordion__wrapper' );
