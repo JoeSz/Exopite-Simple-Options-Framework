@@ -8,6 +8,6 @@
 	},
 	"devDependencies": {
 		"clean-css": "^5.3.3",
-		"terser": "^5.36.0"
+		"terser": "^5.51.3"
 	}
 }
