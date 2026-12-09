@@ -5,6 +5,7 @@
 * Fix: TinyMCE editors inside groups get unique ids: two groups with the same editor field id, or two non-repeater groups with an editor, no longer collide (based on PR #40). Editors outside groups keep their ids.
 * New filter exopite_sof_url (url, path) for the URL of the framework assets (from PR #40)
 * Group field: optional 'class' adds extra classes to the group wrapper; fieldset field: optional 'options' => array( 'class' => ... ) adds extra classes to every column (from PR #40)
+* Docs: reading options before the first save (default array, defaults on activation, issues #32 #34), own sanitize/validate callback (issue #41), correct arguments of exopite_sof_sanitize_value
 
 = 20261117.4 - 2026-11-17 =
 * Can be installed and activated as a standalone plugin (exopite-simple-options.php), still works bundled

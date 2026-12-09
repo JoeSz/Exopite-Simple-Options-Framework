@@ -228,6 +228,18 @@ $value   = get_post_meta( $post_id, 'field_id', true );         // Metabox with 
 
 On the front end check `function_exists( 'get_exopite_sof_option' )` if the framework plugin may be inactive.
 
+Until the options page is saved the first time, the option does not exist and `get_option()` / `get_exopite_sof_option()` return `false` (the `'default'` values of the fields are only used in the admin form). Pass an array as default and merge your defaults, so `$options['field_id']` never reads an offset of `false`:
+
+```php
+$defaults = array(
+	'unique_id_1' => 'yes',
+	'unique_id_2' => 'no',
+);
+$options = wp_parse_args( (array) get_exopite_sof_option( 'prefix_options', array() ), $defaults );
+```
+
+To have the defaults in the database right away, save them on plugin activation (`register_activation_hook`): `add_option( 'prefix_options', $defaults );` (`add_option()` does nothing if the option already exists).
+
 For dependent code:
 
 * `Exopite_Simple_Options_Framework::VERSION` is the framework version.
@@ -338,16 +350,16 @@ $metabox_panel = new Exopite_Simple_Options_Framework( $config_metabox, $fields 
 * for "menu" use:
 Eg.:
 ```php
-$my_options = get_option( 'my-plugin-slug' );
-if ( $my_options[$current_lang]['my-option-name'] ) {
+$my_options = get_option( 'my-plugin-slug', array() );
+if ( ! empty( $my_options[ $current_lang ]['my-option-name'] ) ) {
     // code...
 }
 ```
 OR
 ```php
 // Detect language automatically.
-$my_options = get_exopite_sof_option( 'my-plugin-slug' );
-if ( $my_options['my-option-name'] ) {
+$my_options = get_exopite_sof_option( 'my-plugin-slug', array() ); // array() instead of false before the first save.
+if ( ! empty( $my_options['my-option-name'] ) ) {
     // code...
 }
 ```
@@ -366,6 +378,25 @@ $my_meta_options = get_post_meta( get_the_ID(), 'my-option-name', true ); // as 
 ![](assets/screenshot-5.jpg)
 ![](assets/screenshot-3.png)
 
+### SANITIZE / VALIDATE A FIELD
+
+Every field can have its own `'sanitize'` callback (function name or callable). It gets the posted value and returns the value to save; it replaces the built-in sanitizing of the field type:
+
+```php
+array(
+	'id'       => 'order_number',
+	'type'     => 'text',
+	'title'    => 'Order number',
+	'sanitize' => function ( $value ) {
+		$value = sanitize_text_field( $value );
+		// Only "AB-1234" style values, otherwise save an empty value.
+		return preg_match( '/^[A-Z]{2}-\d{4}$/', $value ) ? $value : '';
+	},
+),
+```
+
+For rules over several fields use the filter `exopite_sof_sanitize_value` (one field) or `exopite_sof_save_options` (all values of the form before they are saved). The framework shows no error message for an invalid value: return the old or an empty value instead.
+
 ### HOOKS
 
 #### Filters
@@ -375,7 +406,7 @@ $my_meta_options = get_post_meta( get_the_ID(), 'my-option-name', true ); // as 
 * exopite_sof_save_options (valid, unique)
 * exopite_sof_save_menu_options (valid, unique)
 * exopite_sof_save_meta_options (valid, unique)
-* exopite_sof_sanitize_value (value, config)
+* exopite_sof_sanitize_value (clean_value, dirty_value, field, config)
 * exopite_sof_add_field (output, field, config )
 * exopite_sof_meta_get_options (meta_options, unique, post_id )
 * exopite_sof_url (url, path) URL of the framework assets, e.g. if the framework is loaded from outside ABSPATH
