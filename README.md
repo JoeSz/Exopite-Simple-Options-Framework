@@ -6,7 +6,7 @@ Lightweight, easy to use Option Framework for WordPress Plugins and Themes and a
 
 - Author: Joe Szalai and raoabid
 - Version: 20261209
-- Documentation: `docs/index.html` in this repository (HTML, with screenshots of every field type)
+- Documentation: https://joesz.github.io/Exopite-Simple-Options-Framework/ (with screenshots of every field type; sources in `docs/`)
 - Plugin URL: https://joe.szalai.org/exopite/exopite-simple-options-framework/
 - GitHub URL: https://github.com/JoeSz/Exopite-Simple-Options-Framework
 - Author URL: https://joe.szalai.org
@@ -400,7 +400,7 @@ For rules over several fields use the filter `exopite_sof_sanitize_value` (one f
 
 ### HOOKS
 
-All hooks with their arguments and examples: see the documentation, chapter "Hooks" (`docs/hooks.html`). `{id}` is the id of the form, `{type}` is `menu` or `metabox`.
+All hooks with their arguments and examples: see the documentation, chapter [Hooks](https://joesz.github.io/Exopite-Simple-Options-Framework/hooks.html). `{id}` is the id of the form, `{type}` is `menu` or `metabox`.
 
 #### Filters
 * exopite_sof_config_{id} (config)
