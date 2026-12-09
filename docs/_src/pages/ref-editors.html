@@ -1,0 +1,71 @@
+<section class="top" id="ref-editors">
+<h2>Fields: editors and typography</h2>
+<p class="lead"><code>editor</code>, <code>ace_editor</code> and <code>typography</code>.</p>
+
+<h3 id="f-editor">editor</h3>
+<p>A rich text editor: the TinyMCE editor of WordPress (with the "Visual" and "Text" tabs and the media button), or the small Trumbowyg editor.</p>
+<div class="figs">
+<figure><a href="img/field-editor_tinymce.png"><img src="img/field-editor_tinymce.png" alt="TinyMCE editor" loading="lazy"></a><figcaption><code>'editor' =&gt; 'tinymce'</code> (default).</figcaption></figure>
+<figure><a href="img/field-editor_trumbowyg.png"><img src="img/field-editor_trumbowyg.png" alt="Trumbowyg editor" loading="lazy"></a><figcaption><code>'editor' =&gt; 'trumbowyg'</code>.</figcaption></figure>
+</div>
+<pre><code>array(
+	'id'     => 'footer_text',
+	'type'   => 'editor',
+	'title'  => 'Footer text',
+	'editor' => 'tinymce',    // or 'trumbowyg'
+),</code></pre>
+<p>Editors work inside groups and repeaters too; every copy gets its own id.</p>
+<p><strong>Saved value:</strong> HTML, limited to the HTML allowed in posts (<code>wp_kses()</code>). On the front end: <code>echo wp_kses_post( wpautop( $value ) );</code> (like the post editor, TinyMCE may save paragraphs as line breaks; <code>wpautop()</code> turns them into <code>&lt;p&gt;</code>).</p>
+
+<h3 id="f-ace_editor">ace_editor</h3>
+<p>A code editor (ACE) with syntax highlighting, e.g. for CSS, JavaScript or HTML snippets.</p>
+<figure><a href="img/field-ace.png"><img src="img/field-ace.png" alt="ACE code editor" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>mode</code></td><td><code>'ace/mode/javascript'</code></td><td class="wrap">Language: <code>'ace/mode/css'</code>, <code>'ace/mode/html'</code>, <code>'ace/mode/php'</code>, <code>'ace/mode/json'</code> …</td></tr>
+    <tr><td><code>theme</code></td><td><code>'ace/theme/chrome'</code></td><td class="wrap">Color theme of the editor.</td></tr>
+    <tr><td><code>showGutter</code>, <code>showPrintMargin</code></td><td><code>true</code></td><td class="wrap">Line numbers, print margin.</td></tr>
+    <tr><td><code>enableBasicAutocompletion</code>, <code>enableLiveAutocompletion</code>, <code>enableSnippets</code></td><td><code>true</code></td><td class="wrap">Autocompletion and snippets.</td></tr>
+  </tbody>
+</table></div>
+<p>Every other ACE option can be passed in <code>options</code> as well. The height is set with <code>attributes</code>:</p>
+<pre><code>array(
+	'id'         => 'custom_css',
+	'type'       => 'ace_editor',
+	'title'      => 'Custom CSS',
+	'options'    => array( 'mode' => 'ace/mode/css' ),
+	'attributes' => array( 'style' => 'height: 200px; max-width: 700px;' ),
+),</code></pre>
+<p><strong>Saved value:</strong> the code as typed.</p>
+<div class="callout danger"><p><span class="label">Not sanitized:</span> the value is saved as it is (only slashes are removed), so the field can hold any code. Only give it to trusted administrators (the default <code>capability</code> <code>manage_options</code>), and output it in the right context, e.g. CSS with <code>wp_strip_all_tags()</code> inside a <code>&lt;style&gt;</code> element. Never print it unescaped into HTML.</p></div>
+
+<h3 id="f-typography">typography</h3>
+<p>Font settings in one field: family (web safe fonts and Google Fonts), variant, size, line height and color, with an optional preview.</p>
+<figure><a href="img/field-typography.png"><img src="img/field-typography.png" alt="Typography field with font family, variant, size, line height, color and preview" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>default</code></td><td class="wrap">Array with <code>family</code>, <code>variant</code>, <code>size</code>, <code>height</code>, <code>color</code>.</td></tr>
+    <tr><td><code>preview</code></td><td class="wrap"><code>true</code>: show a preview text in the chosen font.</td></tr>
+    <tr><td><code>preview_text</code></td><td class="wrap">Text of the preview.</td></tr>
+    <tr><td><code>variant</code></td><td class="wrap"><code>false</code>: no variant select.</td></tr>
+    <tr><td><code>chosen</code></td><td class="wrap"><code>false</code>: plain selects instead of the searchable Chosen selects.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'           => 'body_font',
+	'type'         => 'typography',
+	'title'        => 'Body font',
+	'preview'      => true,
+	'preview_text' => 'The quick brown fox jumps over the lazy dog',
+	'default'      => array(
+		'family'  => 'Arial',
+		'variant' => 'regular',
+		'size'    => 16,
+		'height'  => 20,
+		'color'   => '#333333',
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> an array with the keys <code>family</code>, <code>variant</code>, <code>size</code> (px), <code>height</code> (px), <code>color</code> and <code>font</code> (the kind of the family, <code>'websafe'</code> or <code>'google'</code>). The preview in the admin loads Google Fonts from Google; loading the font on the front end is up to your theme or plugin.</p>
+</section>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>2. Installation – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li class="is-current"><a href="install.html" aria-current="page">2. Installation</a>
+      <ul class="toc-sections">
+        <li><a href="#install-plugin">2.1 Install the plugin</a></li>
+        <li><a href="#install-example">2.2 The example plugin</a></li>
+        <li><a href="#install-dependent">2.3 Plugins and themes that use the framework</a></li>
+        <li><a href="#install-bundled">2.4 Old plugins with a bundled copy</a></li>
+      </ul>
+    </li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part I – Guide <span aria-hidden="true">›</span> <span aria-current="page">2. Installation</span></nav>
+<section class="top" id="install">
+<h1>2. Installation</h1>
+<p class="lead">The framework is a WordPress plugin. Install it once per site; every plugin and theme on the site can use it.</p>
+
+<h2 id="install-plugin">2.1 Install the plugin</h2>
+<ol class="steps">
+  <li>Download the repository from <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a> (Code → Download ZIP) or clone it.</li>
+  <li>Copy the folder <code>exopite-simple-options</code> to <code>wp-content/plugins/</code>, or zip only this folder and upload it under Plugins → Add New → Upload Plugin.</li>
+  <li>Activate <strong>Exopite Simple Options Framework</strong> in the plugin list.</li>
+</ol>
+<p>Only the folder <code>exopite-simple-options</code> belongs on a live site. Everything else in the repository is for development: the example plugin, the documentation, <code>tools/</code>, <code>package.json</code> and <code>node_modules/</code>.</p>
+
+<h2 id="install-example">2.2 The example plugin</h2>
+<p>The folder <code>exopite-simple-options-example</code> is a small plugin that uses every field type: one options page ("SOF Example" in the admin menu), a metabox and a "simple" metabox for posts and pages. All screenshots of this documentation come from it. Copy it to <code>wp-content/plugins/</code> and activate it next to the framework to try the fields, then use its code as a template:</p>
+<ul>
+  <li><code>includes/class-exopite-simple-options-example.php</code>: <code>define_admin_hooks()</code> calls the framework on the <code>init</code> hook.</li>
+  <li><code>admin/class-exopite-simple-options-example-admin.php</code>: the configuration and all fields.</li>
+</ul>
+<p>It is built on the WordPress Plugin Boilerplate. Do not use it on a live site.</p>
+
+<h2 id="install-dependent">2.3 Plugins and themes that use the framework</h2>
+<p>Your plugin or theme does not contain a copy of the framework; it only creates the forms (see <a href="quickstart.html">3</a>). Check that the framework is active and tell the administrator if it is not:</p>
+<pre><code>if ( ! class_exists( 'Exopite_Simple_Options_Framework' ) ) {
+	add_action( 'admin_notices', function () {
+		echo '&lt;div class="notice notice-error"&gt;&lt;p&gt;'
+			. esc_html__( 'Please install and activate the Exopite Simple Options Framework plugin.', 'my-plugin' )
+			. '&lt;/p&gt;&lt;/div&gt;';
+	} );
+	return;
+}</code></pre>
+<p>For code that depends on a version or must run after the framework is loaded:</p>
+<ul>
+  <li><code>Exopite_Simple_Options_Framework::VERSION</code> is the version, for example <code>'20261208'</code>.</li>
+  <li>The action <code>exopite_sof_loaded</code> fires on <code>plugins_loaded</code> (priority 1).</li>
+  <li>On the front end, <code>function_exists( 'get_exopite_sof_option' )</code> tells whether the framework is loaded.</li>
+</ul>
+
+<h2 id="install-bundled">2.4 Old plugins with a bundled copy</h2>
+<p>Older plugins may still contain their own copy of the framework (<code>require_once .../exopite-simple-options-framework-class.php</code>). They keep working. If such a copy is loaded before the framework plugin, that copy is used for every plugin on the site, and administrators see a notice with its path and version.</p>
+<div class="callout warn"><p><span class="label">Recommended:</span> remove the bundled copy from those plugins and switch them to the pattern of <a href="quickstart.html">3</a>, so every plugin uses the current, maintained version.</p></div>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="overview.html"><span>Previous</span>1. Overview</a><a class="pager-next" rel="next" href="quickstart.html"><span>Next</span>3. Quick start</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

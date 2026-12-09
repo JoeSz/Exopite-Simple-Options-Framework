@@ -1,0 +1,62 @@
+<section class="top" id="development">
+<h2>Development</h2>
+<p class="lead">How the repository is organized, how the assets and this documentation are built, and how to contribute.</p>
+
+<h3 id="dev-tree">Repository</h3>
+<pre><code>exopite-simple-options/           The framework plugin (the only folder for live sites)
+  exopite-simple-options.php      Plugin main file (header, loads the framework)
+  class-exopite-sof-plugin.php    Plugin bootstrap: exopite_sof_loaded, notice about bundled copies
+  exopite-simple-options-framework-class.php   The class Exopite_Simple_Options_Framework
+  fields-class.php                Base class of all fields
+  fields/&lt;type&gt;.php               One class per field type
+  sanitize-class.php              Sanitizing per field type
+  multilang-class.php             Language detection (WPML, Polylang, ...)
+  upload-class.php                AJAX upload and delete
+  assets/                         Built and vendored CSS / JS (loaded by the plugin)
+  assets/dev/                     Sources of the own CSS / JS
+  lang/                           Translation template (text domain exopite-sof)
+exopite-simple-options-example/   Example plugin with every field type
+docs/                             This documentation (built), docs/_src = its sources
+tools/build.js                    Build of the minified assets
+package.json                      Build tooling (terser, clean-css)</code></pre>
+
+<h3 id="dev-build">Build the assets</h3>
+<p>The own scripts and styles are edited in <code>exopite-simple-options/assets/dev/</code>; the plugin loads the minified files in <code>assets/</code>. After a change:</p>
+<pre><code>npm install       # once
+npm run build     # assets/dev/scripts.js -&gt; assets/scripts.min.js, styles.css, loaders</code></pre>
+<p>Vendored libraries (Chosen, ACE, Trumbowyg, Fine Uploader, minicolors, Font Awesome, SweetAlert …) are not built; they are used as shipped. Commit the built files together with their sources.</p>
+
+<h3 id="dev-standards">Coding standards</h3>
+<ul>
+  <li>PHP 8.2+, WordPress Coding Standards (tabs, Yoda conditions, <code>array()</code>), class and file names as in the existing code.</li>
+  <li>New code escapes all output and sanitizes all input; no inline JavaScript or CSS.</li>
+  <li>JavaScript as jQuery plugins in <code>assets/dev/scripts.js</code> (or a loader file for a field type).</li>
+  <li>Backward compatibility: the framework runs in many plugins. Do not rename or remove configuration keys, field keys, hooks or the format of saved values; add new options with a default that keeps the old behavior.</li>
+</ul>
+
+<h3 id="dev-field">A new field type</h3>
+<ol class="steps">
+  <li>Create <code>fields/&lt;type&gt;.php</code> with the class <code>Exopite_Simple_Options_Framework_Field_&lt;type&gt;</code> extending <code>Exopite_Simple_Options_Framework_Fields</code> (copy a small field like <code>text.php</code>).</li>
+  <li>Implement <code>output()</code>: use <code>element_before()</code>, <code>element_name()</code>, <code>element_value()</code>, <code>element_class()</code>, <code>element_attributes()</code>, <code>element_after()</code>, and escape the value.</li>
+  <li>If the field needs scripts or styles, add a static <code>enqueue( $args )</code> that calls <code>parent::do_enqueue( $resources, $args )</code>; the files are loaded only on forms that use the field.</li>
+  <li>Add a case to <code>get_sanitized_field_value_by_type()</code> in <code>sanitize-class.php</code> if <code>sanitize_text_field()</code> is not right for the value.</li>
+  <li>Add the field to the example plugin, a section to this documentation, and run the screenshots again.</li>
+</ol>
+
+<h3 id="dev-docs">Build this documentation</h3>
+<p>The pages are written as HTML fragments in <code>docs/_src/pages/</code>; <code>docs/_src/chapters.php</code> gives their order. The build writes the pages into <code>docs/</code> (menu, numbering, previous / next) and stops on a link to a missing id or a missing image:</p>
+<pre><code>php docs/_src/build.php</code></pre>
+<p>The screenshots are taken from the example plugin on a local test site with headless Chrome (Node 22+, no npm packages). Only the forms are captured, never the admin menu:</p>
+<pre><code>SOF_DOCS_SITE=https://example.test SOF_DOCS_USER=admin SOF_DOCS_PASS=... SOF_DOCS_POST=123 \
+node docs/_src/screenshots.mjs
+php docs/_src/build.php</code></pre>
+<p>Take them with the example options not saved yet, so the images show the default values. <code>docs/</code> can be published with GitHub Pages (folder <code>/docs</code>); folders starting with <code>_</code> are not published.</p>
+
+<h3 id="dev-release">Versions and contributing</h3>
+<ul>
+  <li>The version is a date, <code>YYYYMMDD</code>. It is in four places: <code>Exopite_Simple_Options_Framework::VERSION</code>, the <code>Version:</code> header of <code>exopite-simple-options.php</code>, <code>README.md</code> and <code>changelog.md</code>. It is also the cache-busting version of the assets.</li>
+  <li>Every change gets a line in <code>changelog.md</code>.</li>
+  <li>Bugs and questions: <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework/issues">GitHub issues</a>, with the framework, WordPress and PHP version and the field configuration.</li>
+  <li>Pull requests are welcome; keep them small and focused (one fix or feature per pull request), and keep the existing behavior unless the change is a fix.</li>
+</ul>
+</section>

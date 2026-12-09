@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>1. Overview – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li class="is-current"><a href="overview.html" aria-current="page">1. Overview</a>
+      <ul class="toc-sections">
+        <li><a href="#overview-what">1.1 What it is</a></li>
+        <li><a href="#overview-features">1.2 Features</a></li>
+        <li><a href="#overview-forms">1.3 Options page and metabox</a></li>
+        <li><a href="#overview-requirements">1.4 Requirements</a></li>
+        <li><a href="#overview-license">1.5 License and credits</a></li>
+      </ul>
+    </li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part I – Guide <span aria-hidden="true">›</span> <span aria-current="page">1. Overview</span></nav>
+<section class="top" id="overview">
+<h1>1. Overview</h1>
+
+<h2 id="overview-what">1.1 What it is</h2>
+<p class="lead">Exopite Simple Options Framework (SOF) generates admin forms for WordPress: options pages in the admin menu and metaboxes on the edit screen of any post type. You pass two arrays, the configuration and the fields; the framework renders the form, loads the scripts and styles a field needs, sanitizes the posted values and saves them.</p>
+<pre><code>new Exopite_Simple_Options_Framework( $config, $fields );</code></pre>
+<p>The same class creates both kinds of forms; <code>'type' =&gt; 'menu'</code> or <code>'type' =&gt; 'metabox'</code> in the configuration decides which one.</p>
+
+<h2 id="overview-features">1.2 Features</h2>
+<ul>
+  <li><strong>34 field types</strong>: text and number inputs, choices (select, radio, checkbox, switcher, button bar, image select), colors and dates, media (image, gallery, upload, video), editors (TinyMCE, Trumbowyg, ACE), layout (tabs, groups, fieldsets, accordions, cards) and more.</li>
+  <li><strong>Repeaters</strong>: groups can be repeated, sorted, cloned and nested.</li>
+  <li><strong>Dependencies</strong>: show or hide fields (and tabs) depending on the value of other fields, also with several conditions.</li>
+  <li><strong>Sanitizing per field type</strong>, or with an own callback per field.</li>
+  <li><strong>Two ways to store metabox values</strong>: one serialized array per post, or every field as its own post meta key ("simple"), which can be queried and sorted with <code>WP_Query</code>.</li>
+  <li><strong>Multilang</strong>: options per language with WPML, Polylang, WP Multilang or qTranslate-X.</li>
+  <li><strong>Import, export and reset</strong> of an options page (field type <code>backup</code>).</li>
+  <li><strong>Lightweight</strong>: the files of a field type are only loaded when a form uses it; no ads, no tracking.</li>
+  <li><strong>Secure by default</strong>: nonces and capability checks on every save and AJAX request, escaped output, only the defined fields are saved.</li>
+</ul>
+
+<h2 id="overview-forms">1.3 Options page and metabox</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Form</th><th class="wrap">Where it appears</th><th class="wrap">Where the values are saved</th></tr></thead>
+  <tbody>
+    <tr><td>Options page<br><code>'type' =&gt; 'menu'</code></td><td class="wrap">A page in the admin menu, top level or below another menu (e.g. Settings). Optionally with tabs and a search box.</td><td class="wrap">One option: <code>get_option( $config['id'] )</code>. With multilang one entry per language.</td></tr>
+    <tr><td>Metabox<br><code>'type' =&gt; 'metabox'</code></td><td class="wrap">A box on the edit screen of the post types you list (posts, pages, custom post types).</td><td class="wrap">One post meta key <code>$config['id']</code> with an array, or with <code>'options' =&gt; 'simple'</code> one post meta key per field.</td></tr>
+  </tbody>
+</table></div>
+<figure><a href="img/options-page.png"><img src="img/options-page.png" alt="Options page with tabs on the left, a search box and a save button in the header" loading="lazy"></a><figcaption>An options page: sections as tabs on the left, search box and save button in the header (example plugin).</figcaption></figure>
+<div class="figs">
+<figure><a href="img/metabox-exopite_sof_example_meta.png"><img src="img/metabox-exopite_sof_example_meta.png" alt="Metabox with tabs on the edit screen of a page" loading="lazy"></a><figcaption>A metabox with tabs on the edit screen, saved as one array.</figcaption></figure>
+<figure><a href="img/metabox-exopite_sof_example_simple.png"><img src="img/metabox-exopite_sof_example_simple.png" alt="Small metabox in the sidebar of the edit screen" loading="lazy"></a><figcaption>A "simple" metabox in the sidebar: every field is its own post meta key.</figcaption></figure>
+</div>
+
+<h2 id="overview-requirements">1.4 Requirements</h2>
+<ul>
+  <li>WordPress 5.0 or newer (tested with WordPress 7).</li>
+  <li>PHP 8.2 or newer.</li>
+  <li>A current browser (Firefox, Chrome, Edge, Safari). The forms work on small screens too, but drag and drop sorting and the Chosen select are made for a mouse.</li>
+</ul>
+
+<h2 id="overview-license">1.5 License and credits</h2>
+<p>GNU General Public License v3 or later. Authors: Joe Szalai and raoabid. The field configuration follows the design of the CodeStar Framework; parts of the code and design are based on CodeStar Framework and MetaBox.io. The bundled libraries (Chosen, Trumbowyg, ACE, Fine Uploader, minicolors, Font Awesome 4.7, HTML5Sortable, SweetAlert) keep their own licenses.</p>
+<p>Source code and issues: <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">github.com/JoeSz/Exopite-Simple-Options-Framework</a>.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="index.html"><span>Previous</span>Start</a><a class="pager-next" rel="next" href="install.html"><span>Next</span>2. Installation</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

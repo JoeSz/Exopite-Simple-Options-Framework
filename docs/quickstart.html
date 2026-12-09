@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>3. Quick start – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li class="is-current"><a href="quickstart.html" aria-current="page">3. Quick start</a>
+      <ul class="toc-sections">
+        <li><a href="#quickstart-hook">3.1 Create the form on init</a></li>
+        <li><a href="#quickstart-fields">3.2 Sections and fields</a></li>
+        <li><a href="#quickstart-read">3.3 Read the value</a></li>
+        <li><a href="#quickstart-metabox">3.4 A metabox instead</a></li>
+      </ul>
+    </li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part I – Guide <span aria-hidden="true">›</span> <span aria-current="page">3. Quick start</span></nav>
+<section class="top" id="quickstart">
+<h1>3. Quick start</h1>
+<p class="lead">An options page with one text field, and how to read its value. Everything else in this documentation builds on this pattern.</p>
+
+<h2 id="quickstart-hook">3.1 Create the form on <code>init</code></h2>
+<p>Create the options page or metabox on the <code>init</code> hook, not directly in the main plugin file. All plugins are loaded before <code>init</code>, so the framework class exists no matter in which order WordPress loads the plugins. Themes are loaded after the plugins, so the same code works in <code>functions.php</code>. The framework only works in the admin area.</p>
+<pre><code>add_action( 'init', 'prefix_register_options' );
+
+function prefix_register_options() {
+
+	if ( ! is_admin() || ! class_exists( 'Exopite_Simple_Options_Framework' ) ) {
+		return;
+	}
+
+	$config = array(
+		'type'            => 'menu',                   // Options page.
+		'id'              => 'prefix_options',         // Option name: get_option( 'prefix_options' ).
+		'menu_title'      => 'My Plugin',              // Text in the admin menu.
+		'title'           => 'My Plugin settings',     // Title of the page.
+		'plugin_basename' => plugin_basename( __FILE__ ), // Adds "Settings" to the plugin list (not in a theme).
+		'capability'      => 'manage_options',
+		'multilang'       => false,                    // One set of values, not one per language.
+	);
+
+	$fields = array(
+		array(
+			'name'   => 'general',                     // Section (tab).
+			'title'  => 'General',
+			'icon'   => 'dashicons-admin-generic',
+			'fields' => array(
+				array(
+					'id'      => 'greeting',
+					'type'    => 'text',
+					'title'   => 'Greeting',
+					'default' => 'Hello',
+				),
+			),
+		),
+	);
+
+	new Exopite_Simple_Options_Framework( $config, $fields );
+}</code></pre>
+<div class="callout"><p>Only <code>type</code> and <code>id</code> are required; every other key has a default (see <a href="options.html#options-config">4.1</a>). <code>plugin_basename</code> only adds the "Settings" link in the plugin list: leave it out in a theme.</p></div>
+<p>The page appears as "My Plugin" at the bottom of the admin menu. To put it below another menu, see <a href="options.html#options-menu">4.2</a>.</p>
+
+<h2 id="quickstart-fields">3.2 Sections and fields</h2>
+<p>The second argument is a list of <strong>sections</strong>. Every section is a tab of the form (if there is more than one) and contains a list of <strong>fields</strong>:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Section key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td class="wrap">Unique name of the section (letters, digits, <code>-</code>, <code>_</code>).</td></tr>
+    <tr><td><code>title</code></td><td class="wrap">Text of the tab.</td></tr>
+    <tr><td><code>icon</code></td><td class="wrap">Optional icon of the tab: a Dashicon (<code>'dashicons-admin-generic'</code>) or a Font Awesome 4.7 icon (<code>'fa fa-check-square-o'</code>).</td></tr>
+    <tr><td><code>fields</code></td><td class="wrap">The fields of the section, see <a href="fields.html">7</a> and the field reference (<a href="ref-inputs.html">8</a> to <a href="ref-content.html">14</a>).</td></tr>
+    <tr><td><code>sections</code></td><td class="wrap">Instead of <code>fields</code>: sub sections, shown as a sub menu of the tab (options page only). Each sub section has its own <code>name</code>, <code>title</code> and <code>fields</code>.</td></tr>
+    <tr><td><code>dependency</code></td><td class="wrap">Optional: show the tab only if a field has a certain value (see <a href="fields.html#fields-dependency">7.6</a>).</td></tr>
+  </tbody>
+</table></div>
+<p>Every field that saves a value needs an <code>id</code> that is unique in the form. The ids become the keys of the saved array.</p>
+
+<h2 id="quickstart-read">3.3 Read the value</h2>
+<pre><code>$options  = get_exopite_sof_option( 'prefix_options', array() );
+$greeting = $options['greeting'] ?? 'Hello';</code></pre>
+<p>The option exists only after the form was saved once; until then use your own default. Details, metaboxes and languages: <a href="values.html">6</a>.</p>
+
+<h2 id="quickstart-metabox">3.4 A metabox instead</h2>
+<p>The same fields in a box on the edit screen of posts and pages; only the configuration changes:</p>
+<pre><code>$config = array(
+	'type'       => 'metabox',
+	'id'         => 'prefix_meta',              // Post meta key.
+	'post_types' => array( 'post', 'page' ),
+	'title'      => 'My box',
+	'capability' => 'edit_posts',
+);
+new Exopite_Simple_Options_Framework( $config, $fields );
+
+// Read it:
+$meta     = get_post_meta( $post_id, 'prefix_meta', true );
+$greeting = $meta['greeting'] ?? 'Hello';</code></pre>
+<p>All metabox options: <a href="metabox.html">5</a>.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="install.html"><span>Previous</span>2. Installation</a><a class="pager-next" rel="next" href="options.html"><span>Next</span>4. Options page</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>14. Fields: content, buttons, backup – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li class="is-current"><a href="ref-content.html" aria-current="page">14. Fields: content, buttons, backup</a>
+      <ul class="toc-sections">
+        <li><a href="#f-content">14.1 content</a></li>
+        <li><a href="#f-notice">14.2 notice</a></li>
+        <li><a href="#f-card">14.3 card</a></li>
+        <li><a href="#f-button">14.4 button</a></li>
+        <li><a href="#f-backup">14.5 backup</a></li>
+        <li><a href="#f-meta">14.6 meta</a></li>
+      </ul>
+    </li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part II – Reference <span aria-hidden="true">›</span> <span aria-current="page">14. Fields: content, buttons, backup</span></nav>
+<section class="top" id="ref-content">
+<h1>14. Fields: content, buttons, backup</h1>
+<p class="lead"><code>content</code>, <code>notice</code>, <code>card</code>, <code>button</code>, <code>backup</code> and <code>meta</code>. Except <code>backup</code> they save no value; they show text, HTML or a link in the form.</p>
+
+<h2 id="f-content">14.1 content</h2>
+<p>Free HTML in the form, static or from a callback.</p>
+<figure><a href="img/field-content.png"><img src="img/field-content.png" alt="Content field with a title and HTML" loading="lazy"></a></figure>
+<pre><code>// Static.
+array(
+	'type'    => 'content',
+	'title'   => 'Help',
+	'content' => '&lt;p&gt;Read the &lt;a href="https://example.com/docs/"&gt;documentation&lt;/a&gt;.&lt;/p&gt;',
+),
+
+// From a callback: it returns the HTML (called when the form is shown).
+array(
+	'type'     => 'content',
+	'title'    => 'Status',
+	'callback' => array(
+		'function' => 'prefix_render_status',   // Any callable.
+		'args'     => array( 'short' => true ),  // One argument (optional).
+	),
+),</code></pre>
+<p>With a <code>callback</code> its result replaces <code>content</code>. The field also takes <code>class</code> and <code>attributes</code> for its <code>&lt;div&gt;</code>.</p>
+<div class="callout warn"><p>The HTML is printed as it is. Escape all dynamic values in your content or callback (<code>esc_html()</code>, <code>esc_url()</code> …).</p></div>
+
+<h2 id="f-notice">14.2 notice</h2>
+<p>A colored message box. Like <code>content</code>, with <code>content</code> or <code>callback</code>; the color comes from <code>class</code>.</p>
+<div class="figs">
+<figure><a href="img/field-notice.png"><img src="img/field-notice.png" alt="Blue info notice" loading="lazy"></a><figcaption><code>'class' =&gt; 'info'</code>.</figcaption></figure>
+<figure><a href="img/field-notice-2.png"><img src="img/field-notice-2.png" alt="Red danger notice" loading="lazy"></a><figcaption><code>'class' =&gt; 'danger'</code>.</figcaption></figure>
+</div>
+<pre><code>array(
+	'type'    => 'notice',
+	'class'   => 'warning',    // info, primary, secondary, success, warning, danger
+	'content' => 'The cache is cleared when you save.',
+),</code></pre>
+
+<h2 id="f-card">14.3 card</h2>
+<p>A box with an optional header and footer.</p>
+<figure><a href="img/field-card.png"><img src="img/field-card.png" alt="Card with header, content and footer" loading="lazy"></a></figure>
+<pre><code>array(
+	'type'    => 'card',
+	'title'   => 'Card',
+	'header'  => 'Card header',
+	'content' => 'Card content',
+	'footer'  => 'Card footer',
+),</code></pre>
+<p>All parts are HTML; <code>class</code> adds classes to the card.</p>
+
+<h2 id="f-button">14.4 button</h2>
+<p>A link that looks like a button, e.g. to another admin page or to documentation.</p>
+<figure><a href="img/field-button.png"><img src="img/field-button.png" alt="Button field" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>href</code></td><td><code>''</code></td><td class="wrap">Target URL.</td></tr>
+    <tr><td><code>value</code></td><td>"button"</td><td class="wrap">Text of the button.</td></tr>
+    <tr><td><code>target</code></td><td><code>'_self'</code></td><td class="wrap"><code>'_blank'</code> opens a new tab.</td></tr>
+    <tr><td><code>btn-class</code></td><td><code>'exopite-sof-btn'</code></td><td class="wrap">Class of the button.</td></tr>
+    <tr><td><code>btn-id</code></td><td><code>''</code></td><td class="wrap">Id of the button, e.g. to attach your own JavaScript.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'type'    => 'button',
+	'title'   => 'Logs',
+	'options' => array(
+		'href'   => admin_url( 'tools.php?page=prefix-logs' ),
+		'value'  => 'Open the log',
+	),
+),</code></pre>
+
+<h2 id="f-backup">14.5 backup</h2>
+<p>Options page only: export, import and reset of all values of the page.</p>
+<figure><a href="img/field-backup.png"><img src="img/field-backup.png" alt="Backup field with import, export and reset" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'    => 'backup',
+	'type'  => 'backup',
+	'title' => 'Import, export and reset',
+),</code></pre>
+<ul>
+  <li><strong>Export</strong>: the text box shows all values as an encoded string; "Download Backup" saves it as a file.</li>
+  <li><strong>Import</strong>: paste such a string and click "Import a Backup": the current values are replaced (after a confirmation).</li>
+  <li><strong>Reset</strong>: "Reset All Options" deletes the option of the page (after a confirmation); the form shows the defaults again.</li>
+</ul>
+<p>All three need the <code>capability</code> of the page and a nonce, and only change the option of this page. The export contains every value, also those of <code>password</code> fields: treat backup strings like the settings themselves.</p>
+
+<h2 id="f-meta">14.6 meta</h2>
+<p>Metabox only: shows the value of another post meta key of the edited post, read only (for debugging or to show data of another plugin).</p>
+<pre><code>array(
+	'id'       => 'order_data',
+	'type'     => 'meta',
+	'title'    => 'Order data',
+	'meta-key' => '_order_data',
+),</code></pre>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="ref-layout.html"><span>Previous</span>13. Fields: groups and layout</a><a class="pager-next" rel="next" href="hooks.html"><span>Next</span>15. Hooks</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

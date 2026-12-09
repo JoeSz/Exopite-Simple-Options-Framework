@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>16. Security – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li class="is-current"><a href="security.html" aria-current="page">16. Security</a>
+      <ul class="toc-sections">
+        <li><a href="#security-framework">16.1 What the framework does</a></li>
+        <li><a href="#security-yours">16.2 What your code must do</a></li>
+        <li><a href="#security-fields">16.3 Fields that need care</a></li>
+        <li><a href="#security-report">16.4 Report a vulnerability</a></li>
+      </ul>
+    </li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part III – Development <span aria-hidden="true">›</span> <span aria-current="page">16. Security</span></nav>
+<section class="top" id="security">
+<h1>16. Security</h1>
+<p class="lead">What the framework protects by itself, and what stays the job of your plugin or theme.</p>
+
+<h2 id="security-framework">16.1 What the framework does</h2>
+<ul>
+  <li><strong>Admin only:</strong> the class does nothing outside the admin area (<code>is_admin()</code>).</li>
+  <li><strong>Capabilities:</strong> an options page is only shown to users with its <code>capability</code>; saving, import, export and reset check it again. A metabox is shown to everyone who can edit the post; saving its values needs its <code>capability</code> and <code>edit_post</code> for the edited post.</li>
+  <li><strong>Nonces</strong> on every save, import, export, reset, upload and delete request.</li>
+  <li><strong>Only the defined fields are saved;</strong> other posted data is ignored (also in "simple" metaboxes, where the field ids are meta keys).</li>
+  <li><strong>Sanitizing:</strong> every value is sanitized by its field type or your own callback before it is saved (see <a href="fields.html#fields-sanitize">7.5</a>).</li>
+  <li><strong>Escaping:</strong> saved values are escaped when the form shows them (<code>esc_attr()</code>, <code>esc_textarea()</code>, <code>esc_url()</code>).</li>
+  <li><strong>Uploads</strong> need <code>upload_files</code>, attaching <code>edit_post</code> for the post, deleting <code>delete_post</code> for the attachment; only file types WordPress allows are accepted.</li>
+</ul>
+
+<h2 id="security-yours">16.2 What your code must do</h2>
+<ul>
+  <li><strong>Escape on output.</strong> Sanitized is not the same as safe for every context. Escape every value where you print it: <code>esc_html()</code>, <code>esc_attr()</code>, <code>esc_url()</code>, <code>wp_kses_post()</code> for editor HTML.</li>
+  <li><strong>Choose the capability.</strong> Settings that change what the site outputs (scripts, CSS, HTML) belong to <code>manage_options</code> or a stricter capability, not to editors.</li>
+  <li><strong>Developer texts are HTML.</strong> <code>title</code>, <code>description</code>, <code>before</code>, <code>after</code>, <code>info</code> and <code>content</code> are printed as they are. Never put user input or other untrusted data into them without escaping.</li>
+  <li><strong>Validate meaning, not only format.</strong> A sanitized URL can still point anywhere; check values your code relies on (allowed hosts, ranges) in a <code>sanitize</code> callback or in <code>exopite_sof_save_options</code>.</li>
+  <li><strong>Remove your data</strong> when your plugin is uninstalled: the framework does not know your options. Delete them in your <code>uninstall.php</code> (<code>delete_option()</code>, <code>delete_post_meta_by_key()</code>).</li>
+</ul>
+
+<h2 id="security-fields">16.3 Fields that need care</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Field</th><th class="wrap">Why</th></tr></thead>
+  <tbody>
+    <tr><td><code>ace_editor</code></td><td class="wrap">The value is saved as typed (not sanitized). Only for trusted administrators; output it only in its own context (e.g. CSS in a <code>&lt;style&gt;</code> element after <code>wp_strip_all_tags()</code>).</td></tr>
+    <tr><td><code>password</code></td><td class="wrap">Saved as plain text and part of the backup export. Not for user passwords; encrypt secrets yourself if needed.</td></tr>
+    <tr><td><code>textarea</code>, <code>editor</code></td><td class="wrap">May contain the HTML allowed in posts (links, images). Print it with <code>wp_kses_post()</code>.</td></tr>
+    <tr><td><code>content</code>, <code>notice</code>, <code>card</code></td><td class="wrap">Print their HTML as it is: escape dynamic parts in your callback.</td></tr>
+    <tr><td><code>backup</code></td><td class="wrap">An export string contains all values of the page; treat it like the settings themselves.</td></tr>
+    <tr><td><code>typography</code></td><td class="wrap">The preview loads Google Fonts from Google in the admin area (the browser of the admin connects to Google).</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="security-report">16.4 Report a vulnerability</h2>
+<p>Please do not open a public issue for a security problem. Contact the author through <a href="https://joe.szalai.org">joe.szalai.org</a> with a description and the steps to reproduce it.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="hooks.html"><span>Previous</span>15. Hooks</a><a class="pager-next" rel="next" href="development.html"><span>Next</span>17. Development</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

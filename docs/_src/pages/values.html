@@ -1,0 +1,59 @@
+<section class="top" id="values">
+<h2>Reading the values</h2>
+<p class="lead">The framework saves with the WordPress APIs, so you read the values with <code>get_option()</code> and <code>get_post_meta()</code>, or with the helper <code>get_exopite_sof_option()</code> that also picks the current language.</p>
+
+<h3 id="values-overview">Where the values are</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Form</th><th class="wrap">Read with</th></tr></thead>
+  <tbody>
+    <tr><td>Options page</td><td class="wrap"><code>$options = get_exopite_sof_option( 'prefix_options', array() );</code></td></tr>
+    <tr><td>Metabox (one array)</td><td class="wrap"><code>$meta = get_post_meta( $post_id, 'prefix_meta', true );</code></td></tr>
+    <tr><td>Metabox, <code>'options' =&gt; 'simple'</code></td><td class="wrap"><code>$value = get_post_meta( $post_id, 'prefix_field_id', true );</code></td></tr>
+  </tbody>
+</table></div>
+<p>The keys of the arrays are the field ids. Fields with sub fields (group, fieldset, tab, accordion) are nested arrays below their own id; a repeater group is a list of such arrays:</p>
+<pre><code>$options = get_exopite_sof_option( 'prefix_options', array() );
+
+$title = $options['title'] ?? '';                 // text field
+$show  = 'yes' === ( $options['show'] ?? 'no' );  // switcher / checkbox: 'yes' or 'no'
+$tags  = $options['tags'] ?? array();             // select with the attribute 'multiple': array
+
+foreach ( $options['slides'] ?? array() as $slide ) {   // repeater group
+	echo esc_html( $slide['slide_title'] );
+}</code></pre>
+<p>The format of every field type is given in the field reference (<a href="#ref-inputs">8</a> to <a href="#ref-content">14</a>), under "Saved value".</p>
+
+<h3 id="values-defaults">Before the first save: defaults</h3>
+<p>The <code>'default'</code> values of the fields are only used to fill the form. Until the options page is saved the first time, the option does not exist and <code>get_option()</code> / <code>get_exopite_sof_option()</code> return their default argument: <code>false</code>, if you pass none. Then <code>$options['title']</code> causes the PHP warning "Trying to access array offset on value of type bool". The same is true for a post whose metabox was never saved.</p>
+<p>Pass an array as default and merge your own defaults:</p>
+<pre><code>$defaults = array(
+	'title' => 'Hello',
+	'show'  => 'yes',
+);
+$options = wp_parse_args( (array) get_exopite_sof_option( 'prefix_options', array() ), $defaults );</code></pre>
+<p>The merge also covers fields you add in a later version of your plugin: they are not in the saved option until it is saved again.</p>
+<p>To have the defaults in the database right away, save them when your plugin is activated; <code>add_option()</code> does nothing if the option already exists:</p>
+<pre><code>register_activation_hook( __FILE__, function () {
+	add_option( 'prefix_options', prefix_default_options() );
+} );</code></pre>
+<div class="callout warn"><p>With <code>'multilang' =&gt; true</code> (the default of options pages) the saved option has one entry per language (see <a href="#values-multilang">6.4</a>); save the defaults in the same form, e.g. <code>array( 'en' =&gt; $defaults )</code>, or switch multilang off.</p></div>
+
+<h3 id="values-helper"><code>get_exopite_sof_option()</code></h3>
+<pre><code>get_exopite_sof_option( string $option_slug, mixed $default = false ): mixed</code></pre>
+<p>Reads the option <code>$option_slug</code> and returns the values of the current language: the entry of the current language if it exists, else the entry of the default language, else the whole option (an options page without multilang). The result can be changed with the filter <code>get_exopite_sof_option</code> (arguments: options, slug, default).</p>
+<p>The function exists while the framework plugin is active, on the front end too. If your plugin may run without it, check <code>function_exists( 'get_exopite_sof_option' )</code> or read the option with <code>get_option()</code>.</p>
+
+<h3 id="values-multilang">Values per language</h3>
+<p>An options page has <code>'multilang' =&gt; true</code> by default. Then the option is an array with the language code as key; the form always shows and saves the values of the current admin language:</p>
+<pre><code>// get_option( 'prefix_options' ):
+array(
+	'en' =&gt; array( 'title' =&gt; 'Hello' ),
+	'de' =&gt; array( 'title' =&gt; 'Hallo' ),
+)</code></pre>
+<ul>
+  <li>Without a multilang plugin the language is the first two letters of the site locale (<code>de_DE</code> → <code>de</code>), so there is one entry.</li>
+  <li>With WPML, Polylang, WP Multilang or qTranslate-X it is the language chosen in the admin bar; switch the language to edit the values of another language.</li>
+  <li><code>get_exopite_sof_option()</code> returns the values of the current language with a fallback to the default language. <code>get_option()</code> returns the whole array.</li>
+</ul>
+<p>If your options do not depend on the language, set <code>'multilang' =&gt; false</code>: the option is then the plain array of values. Changing this later moves the saved values one level up or down; existing values must be saved again.</p>
+</section>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>13. Fields: groups and layout – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li class="is-current"><a href="ref-layout.html" aria-current="page">13. Fields: groups and layout</a>
+      <ul class="toc-sections">
+        <li><a href="#f-group">13.1 group</a></li>
+        <li><a href="#f-fieldset">13.2 fieldset</a></li>
+        <li><a href="#f-tab">13.3 tab</a></li>
+        <li><a href="#f-accordion">13.4 accordion</a></li>
+      </ul>
+    </li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part II – Reference <span aria-hidden="true">›</span> <span aria-current="page">13. Fields: groups and layout</span></nav>
+<section class="top" id="ref-layout">
+<h1>13. Fields: groups and layout</h1>
+<p class="lead"><code>group</code>, <code>fieldset</code>, <code>tab</code> and <code>accordion</code> contain other fields. Their value is an array of the values of the fields inside, saved below their own <code>id</code>. They can be nested in each other (an accordion with a tab and a repeater inside, a repeater in a repeater).</p>
+
+<h2 id="f-group">13.1 group</h2>
+<p>A box of fields, optionally <strong>repeatable</strong>: the user adds, clones, sorts and removes items, each with the same fields.</p>
+<div class="figs">
+<figure><a href="img/field-group_repeater-items.png"><img src="img/field-group_repeater-items.png" alt="Repeater group with two items, the first one open" loading="lazy"></a><figcaption>A repeater with two items: move, clone and remove at the top right of each item.</figcaption></figure>
+<figure><a href="img/field-group_single.png"><img src="img/field-group_single.png" alt="Group that is not a repeater, closed" loading="lazy"></a><figcaption>A single group (<code>'repeater' =&gt; false</code>), closed.</figcaption></figure>
+</div>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>repeater</code></td><td><code>false</code></td><td class="wrap"><code>true</code>: items can be added and removed.</td></tr>
+    <tr><td><code>group_title</code></td><td>"Group Title"</td><td class="wrap">Title of an item (of the box).</td></tr>
+    <tr><td><code>button_title</code></td><td>"Add new"</td><td class="wrap">Text of the add button.</td></tr>
+    <tr><td><code>limit</code></td><td><code>0</code></td><td class="wrap">Maximum number of items; <code>0</code> = no limit.</td></tr>
+    <tr><td><code>sortable</code></td><td><code>true</code></td><td class="wrap">Items can be sorted by drag and drop.</td></tr>
+    <tr><td><code>cloneable</code></td><td><code>true</code></td><td class="wrap">Show the clone button of an item.</td></tr>
+    <tr><td><code>accordion</code></td><td><code>true</code></td><td class="wrap">Items can be opened and closed by their title.</td></tr>
+    <tr><td><code>closed</code></td><td><code>true</code></td><td class="wrap">Items are closed when the page is loaded.</td></tr>
+    <tr><td><code>mode</code></td><td>–</td><td class="wrap"><code>'compact'</code>: a more compact layout of the fields.</td></tr>
+  </tbody>
+</table></div>
+<p>The field itself also takes <code>class</code> (extra classes of the group).</p>
+<pre><code>array(
+	'id'      => 'slides',
+	'type'    => 'group',
+	'title'   => 'Slides',
+	'options' => array(
+		'repeater'     => true,
+		'group_title'  => 'Slide',
+		'button_title' => 'Add slide',
+		'limit'        => 10,
+	),
+	'fields'  => array(
+		array( 'id' => 'slide_title', 'type' => 'text',  'title' => 'Title' ),
+		array( 'id' => 'slide_image', 'type' => 'image', 'title' => 'Image' ),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> a repeater: a list of items, every item an array of its field values; a single group: one such array.</p>
+<pre><code>foreach ( $options['slides'] ?? array() as $slide ) {
+	printf( '&lt;img src="%s" alt="%s"&gt;', esc_url( $slide['slide_image'] ), esc_attr( $slide['slide_title'] ) );
+}</code></pre>
+<div class="callout"><p>Field ids only have to be unique within the group. A dependency inside a group refers to a field of the same item. <code>color_wp</code> does not work in a repeater, use <code>color</code>.</p></div>
+
+<h2 id="f-fieldset">13.2 fieldset</h2>
+<p>Several fields side by side, in up to six columns (one row in the form).</p>
+<figure><a href="img/field-fieldset.png"><img src="img/field-fieldset.png" alt="Fieldset with two text fields side by side" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>cols</code></td><td><code>1</code></td><td class="wrap">Number of columns: 1, 2, 3, 4 or 6. On small screens the columns are shown one below the other.</td></tr>
+    <tr><td><code>class</code></td><td>–</td><td class="wrap">Extra classes of every column.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'name',
+	'type'    => 'fieldset',
+	'title'   => 'Name',
+	'options' => array( 'cols' => 2 ),
+	'fields'  => array(
+		array( 'id' => 'first', 'type' => 'text', 'title' => 'First name' ),
+		array( 'id' => 'last',  'type' => 'text', 'title' => 'Last name' ),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> <code>array( 'first' =&gt; '…', 'last' =&gt; '…' )</code> below <code>name</code>.</p>
+
+<h2 id="f-tab">13.3 tab</h2>
+<p>Tabs inside a field, e.g. for settings that belong together (desktop / mobile).</p>
+<figure><a href="img/field-tab.png"><img src="img/field-tab.png" alt="Tab field with two tabs" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'layout',
+	'type'    => 'tab',
+	'title'   => 'Layout',
+	'options' => array( 'equal_width' => true ),   // All tab titles equally wide.
+	'tabs'    => array(
+		array(
+			'title'  => 'Desktop',
+			'fields' => array(
+				array( 'id' => 'desktop_columns', 'type' => 'number', 'title' => 'Columns' ),
+			),
+		),
+		array(
+			'title'  => 'Mobile',
+			'fields' => array(
+				array( 'id' => 'mobile_columns', 'type' => 'number', 'title' => 'Columns' ),
+			),
+		),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> one array with the fields of all tabs below <code>layout</code>: <code>array( 'desktop_columns' =&gt; …, 'mobile_columns' =&gt; … )</code>. So the field ids must be unique over all tabs of the field.</p>
+
+<h2 id="f-accordion">13.4 accordion</h2>
+<p>Sections that open and close by their title.</p>
+<figure><a href="img/field-accordion.png"><img src="img/field-accordion.png" alt="Accordion with two sections, the first one open" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>options['allow_all_open']</code></td><td><code>true</code></td><td class="wrap"><code>false</code>: opening a section closes the others.</td></tr>
+    <tr><td><code>options['closed']</code></td><td><code>true</code></td><td class="wrap">Sections are closed when the page is loaded (unless the section says otherwise).</td></tr>
+    <tr><td><code>sections</code></td><td>–</td><td class="wrap">The sections: <code>'options' =&gt; array( 'title' =&gt; …, 'closed' =&gt; false )</code> and <code>'fields'</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'       => 'advanced',
+	'type'     => 'accordion',
+	'title'    => 'Advanced',
+	'options'  => array( 'allow_all_open' => false ),
+	'sections' => array(
+		array(
+			'options' => array( 'title' => 'Cache', 'closed' => false ),
+			'fields'  => array(
+				array( 'id' => 'cache_time', 'type' => 'number', 'title' => 'Minutes' ),
+			),
+		),
+		array(
+			'options' => array( 'title' => 'Debug' ),
+			'fields'  => array(
+				array( 'id' => 'debug', 'type' => 'switcher', 'title' => 'Debug log' ),
+			),
+		),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> one array with the fields of all sections below <code>advanced</code>.</p>
+<figure><a href="img/field-accordion_nested.png"><img src="img/field-accordion_nested.png" alt="Accordion with an accordion, a tab and a group inside" loading="lazy"></a><figcaption>Nesting: an accordion with an accordion, a tab and a repeater group inside (example plugin).</figcaption></figure>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="ref-editors.html"><span>Previous</span>12. Fields: editors and typography</a><a class="pager-next" rel="next" href="ref-content.html"><span>Next</span>14. Fields: content, buttons, backup</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

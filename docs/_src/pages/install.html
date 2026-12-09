@@ -1,0 +1,41 @@
+<section class="top" id="install">
+<h2>Installation</h2>
+<p class="lead">The framework is a WordPress plugin. Install it once per site; every plugin and theme on the site can use it.</p>
+
+<h3 id="install-plugin">Install the plugin</h3>
+<ol class="steps">
+  <li>Download the repository from <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a> (Code → Download ZIP) or clone it.</li>
+  <li>Copy the folder <code>exopite-simple-options</code> to <code>wp-content/plugins/</code>, or zip only this folder and upload it under Plugins → Add New → Upload Plugin.</li>
+  <li>Activate <strong>Exopite Simple Options Framework</strong> in the plugin list.</li>
+</ol>
+<p>Only the folder <code>exopite-simple-options</code> belongs on a live site. Everything else in the repository is for development: the example plugin, the documentation, <code>tools/</code>, <code>package.json</code> and <code>node_modules/</code>.</p>
+
+<h3 id="install-example">The example plugin</h3>
+<p>The folder <code>exopite-simple-options-example</code> is a small plugin that uses every field type: one options page ("SOF Example" in the admin menu), a metabox and a "simple" metabox for posts and pages. All screenshots of this documentation come from it. Copy it to <code>wp-content/plugins/</code> and activate it next to the framework to try the fields, then use its code as a template:</p>
+<ul>
+  <li><code>includes/class-exopite-simple-options-example.php</code>: <code>define_admin_hooks()</code> calls the framework on the <code>init</code> hook.</li>
+  <li><code>admin/class-exopite-simple-options-example-admin.php</code>: the configuration and all fields.</li>
+</ul>
+<p>It is built on the WordPress Plugin Boilerplate. Do not use it on a live site.</p>
+
+<h3 id="install-dependent">Plugins and themes that use the framework</h3>
+<p>Your plugin or theme does not contain a copy of the framework; it only creates the forms (see <a href="#quickstart">3</a>). Check that the framework is active and tell the administrator if it is not:</p>
+<pre><code>if ( ! class_exists( 'Exopite_Simple_Options_Framework' ) ) {
+	add_action( 'admin_notices', function () {
+		echo '&lt;div class="notice notice-error"&gt;&lt;p&gt;'
+			. esc_html__( 'Please install and activate the Exopite Simple Options Framework plugin.', 'my-plugin' )
+			. '&lt;/p&gt;&lt;/div&gt;';
+	} );
+	return;
+}</code></pre>
+<p>For code that depends on a version or must run after the framework is loaded:</p>
+<ul>
+  <li><code>Exopite_Simple_Options_Framework::VERSION</code> is the version, for example <code>'20261208'</code>.</li>
+  <li>The action <code>exopite_sof_loaded</code> fires on <code>plugins_loaded</code> (priority 1).</li>
+  <li>On the front end, <code>function_exists( 'get_exopite_sof_option' )</code> tells whether the framework is loaded.</li>
+</ul>
+
+<h3 id="install-bundled">Old plugins with a bundled copy</h3>
+<p>Older plugins may still contain their own copy of the framework (<code>require_once .../exopite-simple-options-framework-class.php</code>). They keep working. If such a copy is loaded before the framework plugin, that copy is used for every plugin on the site, and administrators see a notice with its path and version.</p>
+<div class="callout warn"><p><span class="label">Recommended:</span> remove the bundled copy from those plugins and switch them to the pattern of <a href="#quickstart">3</a>, so every plugin uses the current, maintained version.</p></div>
+</section>

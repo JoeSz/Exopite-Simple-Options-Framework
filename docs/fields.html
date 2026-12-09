@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>7. Common field keys – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li class="is-current"><a href="fields.html" aria-current="page">7. Common field keys</a>
+      <ul class="toc-sections">
+        <li><a href="#fields-keys">7.1 Overview</a></li>
+        <li><a href="#fields-default">7.2 Default values</a></li>
+        <li><a href="#fields-texts">7.3 Labels and help texts</a></li>
+        <li><a href="#fields-attributes">7.4 Attributes and CSS classes</a></li>
+        <li><a href="#fields-sanitize">7.5 Sanitizing and validation</a></li>
+        <li><a href="#fields-dependency">7.6 Dependencies</a></li>
+      </ul>
+    </li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part I – Guide <span aria-hidden="true">›</span> <span aria-current="page">7. Common field keys</span></nav>
+<section class="top" id="fields">
+<h1>7. Common field keys</h1>
+<p class="lead">Every field is an array with at least <code>type</code>; fields that save a value also need an <code>id</code>. The keys on this page work for (almost) every field type; the keys of a single type are in the field reference (<a href="ref-inputs.html">8</a> to <a href="ref-content.html">14</a>).</p>
+
+<h2 id="fields-keys">7.1 Overview</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>type</code></td><td class="wrap"><strong>Required.</strong> The field type, e.g. <code>'text'</code>, <code>'switcher'</code>, <code>'group'</code>.</td></tr>
+    <tr><td><code>id</code></td><td class="wrap">Key of the value in the saved array (in a "simple" metabox: the post meta key). Unique within the form; letters, digits and <code>_</code>. Not needed for fields without a value (<code>content</code>, <code>notice</code>, <code>card</code>).</td></tr>
+    <tr><td><code>title</code></td><td class="wrap">Label in the left column. Without a title the field uses the full width.</td></tr>
+    <tr><td><code>description</code></td><td class="wrap">Small text below the title.</td></tr>
+    <tr><td><code>default</code></td><td class="wrap">Value shown while nothing is saved, see <a href="#fields-default">7.2</a>.</td></tr>
+    <tr><td><code>before</code>, <code>after</code></td><td class="wrap">Text or HTML above and below the input.</td></tr>
+    <tr><td><code>info</code></td><td class="wrap">Small text right after the input.</td></tr>
+    <tr><td><code>help</code></td><td class="wrap">Text of a "?" tooltip next to the input.</td></tr>
+    <tr><td><code>prepend</code>, <code>append</code></td><td class="wrap">Add-on in front of or behind an input: text, a Font Awesome icon (<code>'fa-link'</code>) or a Dashicon (<code>'dashicons-admin-links'</code>). Text-like fields only.</td></tr>
+    <tr><td><code>class</code></td><td class="wrap">CSS classes of the input (on group: of the group wrapper).</td></tr>
+    <tr><td><code>wrap_class</code></td><td class="wrap">CSS classes of the whole field row.</td></tr>
+    <tr><td><code>attributes</code></td><td class="wrap">HTML attributes of the input, e.g. <code>array( 'placeholder' =&gt; 'Name', 'maxlength' =&gt; 40 )</code>.</td></tr>
+    <tr><td><code>sanitize</code></td><td class="wrap">Own sanitize function, see <a href="#fields-sanitize">7.5</a>.</td></tr>
+    <tr><td><code>dependency</code></td><td class="wrap">Show the field only if other fields have certain values, see <a href="#fields-dependency">7.6</a>.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="fields-default">7.2 Default values</h2>
+<p><code>default</code> fills the field while the form has no saved value. It is not saved by itself (see <a href="values.html#values-defaults">6.2</a>). The format is the format of the field's value: a string for text, <code>'yes'</code> / <code>'no'</code> for checkbox and switcher, an array for a multiple select.</p>
+<p>A default can also be computed when the form is shown:</p>
+<pre><code>array(
+	'id'      => 'from_email',
+	'type'    => 'text',
+	'title'   => 'Sender address',
+	'default' => array(
+		'function' => 'get_option',     // Any callable.
+		'args'     => 'admin_email',    // One argument for the callable (optional).
+	),
+),</code></pre>
+
+<h2 id="fields-texts">7.3 Labels and help texts</h2>
+<pre><code>array(
+	'id'          => 'url',
+	'type'        => 'text',
+	'title'       => 'Website',
+	'description' => 'Your public website.',
+	'before'      => 'Text before the field',
+	'after'       => 'Text after the field',
+	'info'        => 'With https://',
+	'help'        => 'Shown when you point at the question mark.',
+	'prepend'     => 'fa-link',
+	'attributes'  => array( 'placeholder' => 'https://' ),
+),</code></pre>
+<figure><a href="img/field-text_prepend.png"><img src="img/field-text_prepend.png" alt="Text field with text before and after, an icon in front and a question mark help button" loading="lazy"></a><figcaption><code>before</code>, <code>after</code>, <code>prepend</code>, <code>append</code> and <code>help</code> on a text field.</figcaption></figure>
+<div class="callout warn"><p><span class="label">HTML:</span> <code>title</code>, <code>description</code>, <code>before</code>, <code>after</code> and <code>info</code> are printed as HTML without escaping, so you can use links and markup. They are developer texts: never put user input or other untrusted data in them, or escape it yourself (<code>esc_html()</code>).</p></div>
+
+<h2 id="fields-attributes">7.4 Attributes and CSS classes</h2>
+<p><code>attributes</code> adds HTML attributes to the input. An attribute with the value <code>'only-key'</code> is printed without a value:</p>
+<pre><code>'attributes' => array(
+	'placeholder' => 'Name',
+	'maxlength'   => 40,
+	'readonly'    => 'only-key',     // readonly
+	'data-role'   => 'name',
+),</code></pre>
+<p><code>class</code> styles the input itself, <code>wrap_class</code> the whole row (title and input). The framework's own styles use the prefix <code>exopite-sof-</code>; use your own prefix for your classes.</p>
+
+<h2 id="fields-sanitize">7.5 Sanitizing and validation</h2>
+<p>Every posted value is sanitized before it is saved: by the rules of its field type (textarea and editor: the HTML allowed in posts, <code>wp_kses()</code>; checkbox and switcher: <code>'yes'</code> or <code>'no'</code>; number and range: a number within <code>min</code> / <code>max</code>; most other types: <code>sanitize_text_field()</code>), or by your own <code>sanitize</code> callback, which replaces the type rules:</p>
+<pre><code>array(
+	'id'       => 'order_number',
+	'type'     => 'text',
+	'title'    => 'Order number',
+	'sanitize' => function ( $value ) {
+		$value = sanitize_text_field( $value );
+		// Only "AB-1234" style values, otherwise save an empty value.
+		return preg_match( '/^[A-Z]{2}-\d{4}$/', $value ) ? $value : '';
+	},
+),
+array(
+	'id'       => 'email',
+	'type'     => 'text',
+	'title'    => 'E-mail',
+	'sanitize' => 'sanitize_email',   // A function name works too.
+),</code></pre>
+<p>For rules over several fields use the filters <code>exopite_sof_sanitize_value</code> (one value) or <code>exopite_sof_save_options</code> (all values before they are saved), see the hooks reference. The framework shows no error message for an invalid value: return an empty or a fallback value.</p>
+
+<h2 id="fields-dependency">7.6 Dependencies</h2>
+<p>A field with <code>dependency</code> is only visible if another field (the controller) has a certain value. The check runs in the browser while the form is edited; a hidden field keeps its value and is saved too.</p>
+<pre><code>array(
+	'id'    => 'show_banner',
+	'type'  => 'switcher',
+	'title' => 'Show a banner',
+),
+array(
+	'id'         => 'banner_text',
+	'type'       => 'text',
+	'title'      => 'Banner text',
+	'dependency' => array( 'show_banner', '==', 'true' ),   // controller id, condition, value
+),</code></pre>
+<p>Several conditions are separated with <code>|</code>; all must be true:</p>
+<pre><code>'dependency' => array( 'checkbox_1|checkbox_2', '==|==', 'true|true' ),</code></pre>
+<div class="tbl"><table>
+  <thead><tr><th>Condition</th><th class="wrap">Visible if the controller value …</th></tr></thead>
+  <tbody>
+    <tr><td><code>==</code>, <code>!=</code></td><td class="wrap">is / is not the value. A single checkbox or switcher has the value <code>true</code> (on) or <code>false</code> (off); radio buttons have the value of the checked button.</td></tr>
+    <tr><td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td><td class="wrap">compared as a number with the value, e.g. <code>array( 'count', '&gt;=', '3' )</code>.</td></tr>
+    <tr><td><code>any</code>, <code>not-any</code></td><td class="wrap">is / is not one of a comma separated list: <code>array( 'layout', 'any', 'left,right' )</code>.</td></tr>
+  </tbody>
+</table></div>
+<p>The controller must be in the same form; inside a group the controller is a field of the same group item. A section (tab) can have a <code>dependency</code> as well; then the whole tab is shown or hidden (only with <code>'tabbed' =&gt; true</code>).</p>
+<div class="figs">
+<figure><a href="img/field-switcher.png"><img src="img/field-switcher.png" alt="Switcher field" loading="lazy"></a><figcaption>The controller: a switcher …</figcaption></figure>
+<figure><a href="img/field-dependent.png"><img src="img/field-dependent.png" alt="Text field that is visible because the switcher is on" loading="lazy"></a><figcaption>… and the dependent field, visible while the switcher is on.</figcaption></figure>
+</div>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="values.html"><span>Previous</span>6. Reading the values</a><a class="pager-next" rel="next" href="ref-inputs.html"><span>Next</span>8. Fields: text and numbers</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

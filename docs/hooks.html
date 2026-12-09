@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>15. Hooks – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li class="is-current"><a href="hooks.html" aria-current="page">15. Hooks</a>
+      <ul class="toc-sections">
+        <li><a href="#hooks-config">15.1 Configuration and fields</a></li>
+        <li><a href="#hooks-read">15.2 Reading the saved values</a></li>
+        <li><a href="#hooks-render">15.3 Rendering the form</a></li>
+        <li><a href="#hooks-save">15.4 Saving</a></li>
+        <li><a href="#hooks-fonts">15.5 Fonts and languages</a></li>
+        <li><a href="#hooks-loaded">15.6 Framework loaded</a></li>
+      </ul>
+    </li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part III – Development <span aria-hidden="true">›</span> <span aria-current="page">15. Hooks</span></nav>
+<section class="top" id="hooks">
+<h1>15. Hooks</h1>
+<p class="lead">All filters and actions of the framework, with their arguments. <code>{id}</code> is the <code>id</code> of the form (the option name or meta key), <code>{type}</code> is <code>menu</code> or <code>metabox</code>. <code>$unique</code> in the arguments is the same id; check it in your callback, because most hooks run for every form of the site.</p>
+
+<h2 id="hooks-config">15.1 Configuration and fields</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Filter</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_config_{id}</code></td><td class="wrap"><code>$config</code>: change the configuration of one form, e.g. from another plugin.</td></tr>
+    <tr><td><code>exopite_sof_options_{id}</code></td><td class="wrap"><code>$fields</code>: add, change or remove sections and fields of one form.</td></tr>
+    <tr><td><code>exopite_sof_filter_config_default_menu_array</code></td><td class="wrap"><code>$defaults</code>: defaults of every options page (see <a href="options.html#options-config">4.1</a>).</td></tr>
+    <tr><td><code>exopite_sof_filter_config_default_metabox_array</code></td><td class="wrap"><code>$defaults</code>: defaults of every metabox (see <a href="metabox.html#metabox-config">5.1</a>).</td></tr>
+    <tr><td><code>exopite_sof_url</code></td><td class="wrap"><code>$url, $path</code>: URL of the framework assets, e.g. if the framework is loaded from a folder outside <code>ABSPATH</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>// Add a field to the options page of another plugin.
+add_filter( 'exopite_sof_options_prefix_options', function ( $sections ) {
+	$sections[0]['fields'][] = array(
+		'id'    => 'extra_note',
+		'type'  => 'textarea',
+		'title' => 'Note',
+	);
+	return $sections;
+} );</code></pre>
+
+<h2 id="hooks-read">15.2 Reading the saved values</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Filter</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_menu_get_options</code></td><td class="wrap"><code>$options, $unique</code>: the saved option of an options page, when the form is shown.</td></tr>
+    <tr><td><code>exopite-simple-options-framework-meta-get-options</code></td><td class="wrap"><code>$meta, $unique, $post_id</code>: the saved array of a metabox, when the form is shown. (This name uses dashes.)</td></tr>
+    <tr><td><code>exopite_sof_field_value</code></td><td class="wrap"><code>$value, $unique, $options, $field</code>: the value of one field in the form.</td></tr>
+    <tr><td><code>get_exopite_sof_option</code></td><td class="wrap"><code>$options, $option_slug, $default</code>: the result of <code>get_exopite_sof_option()</code> (front end too).</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="hooks-render">15.3 Rendering the form</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Hook</th><th>Type</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_simple_options_framework_form_{type}_before</code></td><td>action</td><td class="wrap">Before the form (no arguments).</td></tr>
+    <tr><td><code>exopite_sof_display_page_header</code></td><td>action</td><td class="wrap"><code>$config</code>: in the header of the form.</td></tr>
+    <tr><td><code>exopite_sof_display_page_footer</code></td><td>action</td><td class="wrap"><code>$config</code>: in the footer of the form.</td></tr>
+    <tr><td><code>exopite_sof_form_{type}_after</code></td><td>action</td><td class="wrap">After the form (no arguments).</td></tr>
+    <tr><td><code>exopite_sof_before_generate_field</code>, <code>exopite_sof_before_add_field</code></td><td>action</td><td class="wrap"><code>$field, $config</code>: before a field is rendered.</td></tr>
+    <tr><td><code>exopite_sof_after_generate_field</code></td><td>action</td><td class="wrap"><code>$field, $config</code>: after a field is rendered, before it is printed.</td></tr>
+    <tr><td><code>exopite_sof_add_field</code></td><td>filter</td><td class="wrap"><code>$html, $field, $config</code>: the HTML of a field row.</td></tr>
+    <tr><td><code>exopite_sof_after_add_field</code></td><td>action</td><td class="wrap"><code>$field, $config</code>: after a field is printed.</td></tr>
+    <tr><td><code>exopite_sof_title_language_notice</code></td><td>filter</td><td class="wrap"><code>$language</code>: the language shown in the title of a multilang form, e.g. <code>[en]</code>.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="hooks-save">15.4 Saving</h2>
+<p>The hooks run in this order when a form is saved, after every value was sanitized:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Hook</th><th>Type</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_sanitize_value</code></td><td>filter</td><td class="wrap"><code>$clean_value, $dirty_value, $field, $config</code>: the sanitized value of one field (runs for every field first).</td></tr>
+    <tr><td><code>exopite_sof_do_save_options</code></td><td>action</td><td class="wrap"><code>$values, $unique, $post_id</code>: options page and metabox (<code>$post_id</code> is <code>null</code> on an options page).</td></tr>
+    <tr><td><code>exopite_sof_save_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique, $post_id</code>: all values before they are saved, options page and metabox. Return the (changed) array.</td></tr>
+    <tr><td><code>exopite_sof_save_menu_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique</code>: options page only, after <code>exopite_sof_save_options</code>.</td></tr>
+    <tr><td><code>exopite_sof_do_save_menu_options</code></td><td>action</td><td class="wrap"><code>$values, $unique</code>: options page, the values that are saved.</td></tr>
+    <tr><td><code>exopite_sof_save_meta_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique, $post_id</code>: metabox only, after <code>exopite_sof_save_options</code>.</td></tr>
+    <tr><td><code>exopite_sof_do_save_meta_options</code></td><td>action</td><td class="wrap"><code>$values, $unique, $post_id</code>: metabox, the values that are saved.</td></tr>
+    <tr><td><code>exopite_sof_import_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique</code>: options page, values of an import (instead of the save filters).</td></tr>
+  </tbody>
+</table></div>
+<pre><code>// Rule over two fields: the end date must not be before the start date.
+add_filter( 'exopite_sof_save_options', function ( $values, $unique ) {
+	if ( 'prefix_options' !== $unique ) {
+		return $values;
+	}
+	if ( ! empty( $values['start'] ) &amp;&amp; ! empty( $values['end'] ) &amp;&amp; $values['end'] &lt; $values['start'] ) {
+		$values['end'] = $values['start'];
+	}
+	return $values;
+}, 10, 2 );</code></pre>
+<div class="callout"><p>With <code>'multilang' =&gt; true</code> the values in these hooks are the values of the current language. Before version 20261209 the changes of <code>exopite_sof_save_options</code> were lost on saving (the next filter got the original values); update the framework if you use this filter.</p></div>
+
+<h2 id="hooks-fonts">15.5 Fonts and languages</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Hook</th><th>Type</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_websafe_fonts</code></td><td>filter</td><td class="wrap"><code>$fonts</code>: the web safe fonts of the <code>typography</code> field.</td></tr>
+    <tr><td><code>exopite_sof_websafe_fonts_variants</code></td><td>filter</td><td class="wrap"><code>$variants</code>: their variants.</td></tr>
+    <tr><td><code>exopite_sof_typography_family</code></td><td>action</td><td class="wrap"><code>$family, $field_object</code>: while the font list of a typography field is printed.</td></tr>
+    <tr><td><code>exopite_sof_active_multilang_plugins</code></td><td>filter</td><td class="wrap"><code>$plugins</code>: which multilang plugins are active (WPML, Polylang, qTranslate-X, WP Multilang).</td></tr>
+    <tr><td><code>exopite_sof_special_multilang_plugins</code></td><td>filter</td><td class="wrap"><code>$plugins</code>: plugins that keep the languages in one post (qTranslate-X, WP Multilang), see <a href="metabox.html#metabox-config">5.1</a>.</td></tr>
+    <tr><td><code>exopite_sof_language_defaults</code></td><td>filter</td><td class="wrap"><code>$languages</code>: array with <code>default</code>, <code>current</code> and <code>languages</code> codes.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="hooks-loaded">15.6 Framework loaded</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Action</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_loaded</code></td><td class="wrap"><code>$file</code>: fires on <code>plugins_loaded</code> (priority 1) when the framework plugin is loaded; <code>$file</code> is the path of the framework class in use (an older bundled copy may have been loaded first, see <a href="install.html#install-bundled">2.4</a>).</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="ref-content.html"><span>Previous</span>14. Fields: content, buttons, backup</a><a class="pager-next" rel="next" href="security.html"><span>Next</span>16. Security</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

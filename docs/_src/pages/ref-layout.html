@@ -1,0 +1,127 @@
+<section class="top" id="ref-layout">
+<h2>Fields: groups and layout</h2>
+<p class="lead"><code>group</code>, <code>fieldset</code>, <code>tab</code> and <code>accordion</code> contain other fields. Their value is an array of the values of the fields inside, saved below their own <code>id</code>. They can be nested in each other (an accordion with a tab and a repeater inside, a repeater in a repeater).</p>
+
+<h3 id="f-group">group</h3>
+<p>A box of fields, optionally <strong>repeatable</strong>: the user adds, clones, sorts and removes items, each with the same fields.</p>
+<div class="figs">
+<figure><a href="img/field-group_repeater-items.png"><img src="img/field-group_repeater-items.png" alt="Repeater group with two items, the first one open" loading="lazy"></a><figcaption>A repeater with two items: move, clone and remove at the top right of each item.</figcaption></figure>
+<figure><a href="img/field-group_single.png"><img src="img/field-group_single.png" alt="Group that is not a repeater, closed" loading="lazy"></a><figcaption>A single group (<code>'repeater' =&gt; false</code>), closed.</figcaption></figure>
+</div>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>repeater</code></td><td><code>false</code></td><td class="wrap"><code>true</code>: items can be added and removed.</td></tr>
+    <tr><td><code>group_title</code></td><td>"Group Title"</td><td class="wrap">Title of an item (of the box).</td></tr>
+    <tr><td><code>button_title</code></td><td>"Add new"</td><td class="wrap">Text of the add button.</td></tr>
+    <tr><td><code>limit</code></td><td><code>0</code></td><td class="wrap">Maximum number of items; <code>0</code> = no limit.</td></tr>
+    <tr><td><code>sortable</code></td><td><code>true</code></td><td class="wrap">Items can be sorted by drag and drop.</td></tr>
+    <tr><td><code>cloneable</code></td><td><code>true</code></td><td class="wrap">Show the clone button of an item.</td></tr>
+    <tr><td><code>accordion</code></td><td><code>true</code></td><td class="wrap">Items can be opened and closed by their title.</td></tr>
+    <tr><td><code>closed</code></td><td><code>true</code></td><td class="wrap">Items are closed when the page is loaded.</td></tr>
+    <tr><td><code>mode</code></td><td>–</td><td class="wrap"><code>'compact'</code>: a more compact layout of the fields.</td></tr>
+  </tbody>
+</table></div>
+<p>The field itself also takes <code>class</code> (extra classes of the group).</p>
+<pre><code>array(
+	'id'      => 'slides',
+	'type'    => 'group',
+	'title'   => 'Slides',
+	'options' => array(
+		'repeater'     => true,
+		'group_title'  => 'Slide',
+		'button_title' => 'Add slide',
+		'limit'        => 10,
+	),
+	'fields'  => array(
+		array( 'id' => 'slide_title', 'type' => 'text',  'title' => 'Title' ),
+		array( 'id' => 'slide_image', 'type' => 'image', 'title' => 'Image' ),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> a repeater: a list of items, every item an array of its field values; a single group: one such array.</p>
+<pre><code>foreach ( $options['slides'] ?? array() as $slide ) {
+	printf( '&lt;img src="%s" alt="%s"&gt;', esc_url( $slide['slide_image'] ), esc_attr( $slide['slide_title'] ) );
+}</code></pre>
+<div class="callout"><p>Field ids only have to be unique within the group. A dependency inside a group refers to a field of the same item. <code>color_wp</code> does not work in a repeater, use <code>color</code>.</p></div>
+
+<h3 id="f-fieldset">fieldset</h3>
+<p>Several fields side by side, in up to six columns (one row in the form).</p>
+<figure><a href="img/field-fieldset.png"><img src="img/field-fieldset.png" alt="Fieldset with two text fields side by side" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>cols</code></td><td><code>1</code></td><td class="wrap">Number of columns: 1, 2, 3, 4 or 6. On small screens the columns are shown one below the other.</td></tr>
+    <tr><td><code>class</code></td><td>–</td><td class="wrap">Extra classes of every column.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'name',
+	'type'    => 'fieldset',
+	'title'   => 'Name',
+	'options' => array( 'cols' => 2 ),
+	'fields'  => array(
+		array( 'id' => 'first', 'type' => 'text', 'title' => 'First name' ),
+		array( 'id' => 'last',  'type' => 'text', 'title' => 'Last name' ),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> <code>array( 'first' =&gt; '…', 'last' =&gt; '…' )</code> below <code>name</code>.</p>
+
+<h3 id="f-tab">tab</h3>
+<p>Tabs inside a field, e.g. for settings that belong together (desktop / mobile).</p>
+<figure><a href="img/field-tab.png"><img src="img/field-tab.png" alt="Tab field with two tabs" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'layout',
+	'type'    => 'tab',
+	'title'   => 'Layout',
+	'options' => array( 'equal_width' => true ),   // All tab titles equally wide.
+	'tabs'    => array(
+		array(
+			'title'  => 'Desktop',
+			'fields' => array(
+				array( 'id' => 'desktop_columns', 'type' => 'number', 'title' => 'Columns' ),
+			),
+		),
+		array(
+			'title'  => 'Mobile',
+			'fields' => array(
+				array( 'id' => 'mobile_columns', 'type' => 'number', 'title' => 'Columns' ),
+			),
+		),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> one array with the fields of all tabs below <code>layout</code>: <code>array( 'desktop_columns' =&gt; …, 'mobile_columns' =&gt; … )</code>. So the field ids must be unique over all tabs of the field.</p>
+
+<h3 id="f-accordion">accordion</h3>
+<p>Sections that open and close by their title.</p>
+<figure><a href="img/field-accordion.png"><img src="img/field-accordion.png" alt="Accordion with two sections, the first one open" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>options['allow_all_open']</code></td><td><code>true</code></td><td class="wrap"><code>false</code>: opening a section closes the others.</td></tr>
+    <tr><td><code>options['closed']</code></td><td><code>true</code></td><td class="wrap">Sections are closed when the page is loaded (unless the section says otherwise).</td></tr>
+    <tr><td><code>sections</code></td><td>–</td><td class="wrap">The sections: <code>'options' =&gt; array( 'title' =&gt; …, 'closed' =&gt; false )</code> and <code>'fields'</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'       => 'advanced',
+	'type'     => 'accordion',
+	'title'    => 'Advanced',
+	'options'  => array( 'allow_all_open' => false ),
+	'sections' => array(
+		array(
+			'options' => array( 'title' => 'Cache', 'closed' => false ),
+			'fields'  => array(
+				array( 'id' => 'cache_time', 'type' => 'number', 'title' => 'Minutes' ),
+			),
+		),
+		array(
+			'options' => array( 'title' => 'Debug' ),
+			'fields'  => array(
+				array( 'id' => 'debug', 'type' => 'switcher', 'title' => 'Debug log' ),
+			),
+		),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> one array with the fields of all sections below <code>advanced</code>.</p>
+<figure><a href="img/field-accordion_nested.png"><img src="img/field-accordion_nested.png" alt="Accordion with an accordion, a tab and a group inside" loading="lazy"></a><figcaption>Nesting: an accordion with an accordion, a tab and a repeater group inside (example plugin).</figcaption></figure>
+</section>

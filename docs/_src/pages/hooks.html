@@ -1,0 +1,100 @@
+<section class="top" id="hooks">
+<h2>Hooks</h2>
+<p class="lead">All filters and actions of the framework, with their arguments. <code>{id}</code> is the <code>id</code> of the form (the option name or meta key), <code>{type}</code> is <code>menu</code> or <code>metabox</code>. <code>$unique</code> in the arguments is the same id; check it in your callback, because most hooks run for every form of the site.</p>
+
+<h3 id="hooks-config">Configuration and fields</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Filter</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_config_{id}</code></td><td class="wrap"><code>$config</code>: change the configuration of one form, e.g. from another plugin.</td></tr>
+    <tr><td><code>exopite_sof_options_{id}</code></td><td class="wrap"><code>$fields</code>: add, change or remove sections and fields of one form.</td></tr>
+    <tr><td><code>exopite_sof_filter_config_default_menu_array</code></td><td class="wrap"><code>$defaults</code>: defaults of every options page (see <a href="#options-config">4.1</a>).</td></tr>
+    <tr><td><code>exopite_sof_filter_config_default_metabox_array</code></td><td class="wrap"><code>$defaults</code>: defaults of every metabox (see <a href="#metabox-config">5.1</a>).</td></tr>
+    <tr><td><code>exopite_sof_url</code></td><td class="wrap"><code>$url, $path</code>: URL of the framework assets, e.g. if the framework is loaded from a folder outside <code>ABSPATH</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>// Add a field to the options page of another plugin.
+add_filter( 'exopite_sof_options_prefix_options', function ( $sections ) {
+	$sections[0]['fields'][] = array(
+		'id'    => 'extra_note',
+		'type'  => 'textarea',
+		'title' => 'Note',
+	);
+	return $sections;
+} );</code></pre>
+
+<h3 id="hooks-read">Reading the saved values</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Filter</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_menu_get_options</code></td><td class="wrap"><code>$options, $unique</code>: the saved option of an options page, when the form is shown.</td></tr>
+    <tr><td><code>exopite-simple-options-framework-meta-get-options</code></td><td class="wrap"><code>$meta, $unique, $post_id</code>: the saved array of a metabox, when the form is shown. (This name uses dashes.)</td></tr>
+    <tr><td><code>exopite_sof_field_value</code></td><td class="wrap"><code>$value, $unique, $options, $field</code>: the value of one field in the form.</td></tr>
+    <tr><td><code>get_exopite_sof_option</code></td><td class="wrap"><code>$options, $option_slug, $default</code>: the result of <code>get_exopite_sof_option()</code> (front end too).</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="hooks-render">Rendering the form</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Hook</th><th>Type</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_simple_options_framework_form_{type}_before</code></td><td>action</td><td class="wrap">Before the form (no arguments).</td></tr>
+    <tr><td><code>exopite_sof_display_page_header</code></td><td>action</td><td class="wrap"><code>$config</code>: in the header of the form.</td></tr>
+    <tr><td><code>exopite_sof_display_page_footer</code></td><td>action</td><td class="wrap"><code>$config</code>: in the footer of the form.</td></tr>
+    <tr><td><code>exopite_sof_form_{type}_after</code></td><td>action</td><td class="wrap">After the form (no arguments).</td></tr>
+    <tr><td><code>exopite_sof_before_generate_field</code>, <code>exopite_sof_before_add_field</code></td><td>action</td><td class="wrap"><code>$field, $config</code>: before a field is rendered.</td></tr>
+    <tr><td><code>exopite_sof_after_generate_field</code></td><td>action</td><td class="wrap"><code>$field, $config</code>: after a field is rendered, before it is printed.</td></tr>
+    <tr><td><code>exopite_sof_add_field</code></td><td>filter</td><td class="wrap"><code>$html, $field, $config</code>: the HTML of a field row.</td></tr>
+    <tr><td><code>exopite_sof_after_add_field</code></td><td>action</td><td class="wrap"><code>$field, $config</code>: after a field is printed.</td></tr>
+    <tr><td><code>exopite_sof_title_language_notice</code></td><td>filter</td><td class="wrap"><code>$language</code>: the language shown in the title of a multilang form, e.g. <code>[en]</code>.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="hooks-save">Saving</h3>
+<p>The hooks run in this order when a form is saved, after every value was sanitized:</p>
+<div class="tbl"><table>
+  <thead><tr><th>Hook</th><th>Type</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_sanitize_value</code></td><td>filter</td><td class="wrap"><code>$clean_value, $dirty_value, $field, $config</code>: the sanitized value of one field (runs for every field first).</td></tr>
+    <tr><td><code>exopite_sof_do_save_options</code></td><td>action</td><td class="wrap"><code>$values, $unique, $post_id</code>: options page and metabox (<code>$post_id</code> is <code>null</code> on an options page).</td></tr>
+    <tr><td><code>exopite_sof_save_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique, $post_id</code>: all values before they are saved, options page and metabox. Return the (changed) array.</td></tr>
+    <tr><td><code>exopite_sof_save_menu_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique</code>: options page only, after <code>exopite_sof_save_options</code>.</td></tr>
+    <tr><td><code>exopite_sof_do_save_menu_options</code></td><td>action</td><td class="wrap"><code>$values, $unique</code>: options page, the values that are saved.</td></tr>
+    <tr><td><code>exopite_sof_save_meta_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique, $post_id</code>: metabox only, after <code>exopite_sof_save_options</code>.</td></tr>
+    <tr><td><code>exopite_sof_do_save_meta_options</code></td><td>action</td><td class="wrap"><code>$values, $unique, $post_id</code>: metabox, the values that are saved.</td></tr>
+    <tr><td><code>exopite_sof_import_options</code></td><td>filter</td><td class="wrap"><code>$values, $unique</code>: options page, values of an import (instead of the save filters).</td></tr>
+  </tbody>
+</table></div>
+<pre><code>// Rule over two fields: the end date must not be before the start date.
+add_filter( 'exopite_sof_save_options', function ( $values, $unique ) {
+	if ( 'prefix_options' !== $unique ) {
+		return $values;
+	}
+	if ( ! empty( $values['start'] ) &amp;&amp; ! empty( $values['end'] ) &amp;&amp; $values['end'] &lt; $values['start'] ) {
+		$values['end'] = $values['start'];
+	}
+	return $values;
+}, 10, 2 );</code></pre>
+<div class="callout"><p>With <code>'multilang' =&gt; true</code> the values in these hooks are the values of the current language. Before version 20261209 the changes of <code>exopite_sof_save_options</code> were lost on saving (the next filter got the original values); update the framework if you use this filter.</p></div>
+
+<h3 id="hooks-fonts">Fonts and languages</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Hook</th><th>Type</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_websafe_fonts</code></td><td>filter</td><td class="wrap"><code>$fonts</code>: the web safe fonts of the <code>typography</code> field.</td></tr>
+    <tr><td><code>exopite_sof_websafe_fonts_variants</code></td><td>filter</td><td class="wrap"><code>$variants</code>: their variants.</td></tr>
+    <tr><td><code>exopite_sof_typography_family</code></td><td>action</td><td class="wrap"><code>$family, $field_object</code>: while the font list of a typography field is printed.</td></tr>
+    <tr><td><code>exopite_sof_active_multilang_plugins</code></td><td>filter</td><td class="wrap"><code>$plugins</code>: which multilang plugins are active (WPML, Polylang, qTranslate-X, WP Multilang).</td></tr>
+    <tr><td><code>exopite_sof_special_multilang_plugins</code></td><td>filter</td><td class="wrap"><code>$plugins</code>: plugins that keep the languages in one post (qTranslate-X, WP Multilang), see <a href="#metabox-config">5.1</a>.</td></tr>
+    <tr><td><code>exopite_sof_language_defaults</code></td><td>filter</td><td class="wrap"><code>$languages</code>: array with <code>default</code>, <code>current</code> and <code>languages</code> codes.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 id="hooks-loaded">Framework loaded</h3>
+<div class="tbl"><table>
+  <thead><tr><th>Action</th><th class="wrap">Arguments, use</th></tr></thead>
+  <tbody>
+    <tr><td><code>exopite_sof_loaded</code></td><td class="wrap"><code>$file</code>: fires on <code>plugins_loaded</code> (priority 1) when the framework plugin is loaded; <code>$file</code> is the path of the framework class in use (an older bundled copy may have been loaded first, see <a href="#install-bundled">2.4</a>).</td></tr>
+  </tbody>
+</table></div>
+</section>

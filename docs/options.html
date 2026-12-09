@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>4. Options page – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li class="is-current"><a href="options.html" aria-current="page">4. Options page</a>
+      <ul class="toc-sections">
+        <li><a href="#options-config">4.1 Configuration</a></li>
+        <li><a href="#options-menu">4.2 Top level or sub menu</a></li>
+        <li><a href="#options-layout">4.3 Header, tabs and saving</a></li>
+        <li><a href="#options-links">4.4 Links in the plugin list</a></li>
+      </ul>
+    </li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part I – Guide <span aria-hidden="true">›</span> <span aria-current="page">4. Options page</span></nav>
+<section class="top" id="options">
+<h1>4. Options page</h1>
+<p class="lead">With <code>'type' =&gt; 'menu'</code> the framework adds a page to the admin menu and saves all its fields in one option.</p>
+
+<h2 id="options-config">4.1 Configuration</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>type</code></td><td>–</td><td class="wrap"><strong>Required.</strong> <code>'menu'</code>.</td></tr>
+    <tr><td><code>id</code></td><td>–</td><td class="wrap"><strong>Required.</strong> Name of the option in <code>wp_options</code> and slug of the page (<code>admin.php?page=&lt;id&gt;</code>). Use a unique, prefixed name.</td></tr>
+    <tr><td><code>menu_title</code></td><td>"Plugin Options"</td><td class="wrap">Text of the top level menu item.</td></tr>
+    <tr><td><code>plugin_basename</code></td><td>–</td><td class="wrap"><code>plugin_basename( __FILE__ )</code> of your main plugin file: adds the settings link(s) to your plugin in the plugin list. Leave it out in a theme.</td></tr>
+    <tr><td><code>title</code></td><td>"Plugin Options"</td><td class="wrap">Title of the browser tab and the page; in a sub menu also the text of the menu item.</td></tr>
+    <tr><td><code>option_title</code></td><td><code>''</code></td><td class="wrap">Heading in the header of the form, instead of <code>title</code>.</td></tr>
+    <tr><td><code>submenu</code></td><td><code>false</code></td><td class="wrap"><code>true</code>: the page is a sub menu item of <code>parent</code>.</td></tr>
+    <tr><td><code>parent</code></td><td><code>'options-general.php'</code></td><td class="wrap">Parent menu of a sub menu page, e.g. <code>'options-general.php'</code> (Settings), <code>'tools.php'</code>, <code>'plugins.php'</code>, <code>'themes.php'</code> or the slug of your own menu.</td></tr>
+    <tr><td><code>capability</code></td><td><code>'manage_options'</code></td><td class="wrap">Capability needed to see the page and to save, import, export or reset. For a capability lower than <code>manage_options</code> see the note in <a href="#options-layout">4.3</a>.</td></tr>
+    <tr><td><code>icon</code></td><td><code>''</code></td><td class="wrap">Icon of a top level menu item: Dashicon class, image URL or base64 SVG (as for <code>add_menu_page()</code>).</td></tr>
+    <tr><td><code>position</code></td><td><code>100</code></td><td class="wrap">Position in the admin menu (or in the sub menu).</td></tr>
+    <tr><td><code>settings_link</code></td><td><code>true</code></td><td class="wrap">Link(s) in the plugin list, see <a href="#options-links">4.4</a>.</td></tr>
+    <tr><td><code>tabbed</code></td><td><code>true</code></td><td class="wrap">Show the sections as tabs. <code>false</code>: all sections one below the other. With only one section there are no tabs.</td></tr>
+    <tr><td><code>search_box</code></td><td><code>true</code></td><td class="wrap">Search box in the header that filters the fields by their title.</td></tr>
+    <tr><td><code>multilang</code></td><td><code>true</code></td><td class="wrap">Save the values per language (see <a href="values.html#values-multilang">6.4</a>). <code>false</code>: one set of values.</td></tr>
+  </tbody>
+</table></div>
+<p>The defaults can be changed for every options page of the site with the filter <code>exopite_sof_filter_config_default_menu_array</code>.</p>
+
+<h2 id="options-menu">4.2 Top level or sub menu</h2>
+<pre><code>// Top level menu item "My Plugin" with an icon.
+'submenu'    => false,
+'menu_title' => 'My Plugin',
+'icon'       => 'dashicons-admin-settings',
+'position'   => 80,
+
+// Below Settings: Settings → My Plugin.
+'submenu'    => true,
+'parent'     => 'options-general.php',
+'title'      => 'My Plugin',</code></pre>
+
+<h2 id="options-layout">4.3 Header, tabs and saving</h2>
+<figure><a href="img/options-page.png"><img src="img/options-page.png" alt="Options page with tabs on the left, a search box and a save button in the header" loading="lazy"></a><figcaption>Header with title, search box and save button; tabs on the left (sections); "Nested menu" has sub sections.</figcaption></figure>
+<ul>
+  <li><strong>Saving</strong>: the "Save Settings" button saves all tabs at once without reloading the page (AJAX); <kbd>Ctrl</kbd>+<kbd>S</kbd> (<kbd>⌘</kbd>+<kbd>S</kbd>) does the same. When you scroll down, the save button also appears in a bar at the bottom.</li>
+  <li><strong>Tabs</strong>: the sections. A section with <code>sections</code> instead of <code>fields</code> opens a sub menu (see <a href="quickstart.html#quickstart-fields">3.2</a>).</li>
+  <li><strong>Search</strong>: typing in the search box shows only the fields whose title matches, over all tabs.</li>
+  <li><strong>Import, export, reset</strong>: add a field of the type <code>backup</code> (see <a href="ref-content.html#f-backup">14.5</a>).</li>
+</ul>
+<p>Only the values of the defined fields are saved; every value is sanitized by its field type or by your own callback (see <a href="fields.html#fields-sanitize">7.5</a>). Saving needs the <code>capability</code> and a valid nonce.</p>
+<div class="callout warn"><p><span class="label">Lower capability:</span> the page is saved through WordPress' <code>options.php</code>, which requires <code>manage_options</code> unless told otherwise. If users without <code>manage_options</code> (e.g. editors) should save the page, allow it for this option:</p>
+<pre><code>add_filter( 'option_page_capability_prefix_options', function () {
+	return 'edit_pages';   // The same capability as in the configuration.
+} );</code></pre></div>
+
+<h2 id="options-links">4.4 Links in the plugin list</h2>
+<p>With <code>plugin_basename</code> set, the framework adds links in front of "Deactivate" in the plugin list:</p>
+<div class="tbl"><table>
+  <thead><tr><th><code>settings_link</code></th><th class="wrap">Result</th></tr></thead>
+  <tbody>
+    <tr><td><code>true</code></td><td class="wrap">"Settings" link to the options page.</td></tr>
+    <tr><td><code>false</code></td><td class="wrap">No link.</td></tr>
+    <tr><td>a URL string</td><td class="wrap">"Settings" link to this URL.</td></tr>
+    <tr><td>an array of links</td><td class="wrap">One link per entry: <code>'text'</code>, <code>'url'</code> and <code>'type'</code>: <code>'default'</code> (the options page), <code>'external'</code> (a full URL) or <code>'file'</code> (an admin page like <code>'edit.php?post_type=book'</code>).</td></tr>
+  </tbody>
+</table></div>
+<pre><code>'settings_link' => array(
+	array( 'text' => 'Settings' ),
+	array( 'text' => 'Docs', 'type' => 'external', 'url' => 'https://example.com/docs/' ),
+),</code></pre>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="quickstart.html"><span>Previous</span>3. Quick start</a><a class="pager-next" rel="next" href="metabox.html"><span>Next</span>5. Metabox</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<section class="top" id="ref-content">
+<h2>Fields: content, buttons, backup</h2>
+<p class="lead"><code>content</code>, <code>notice</code>, <code>card</code>, <code>button</code>, <code>backup</code> and <code>meta</code>. Except <code>backup</code> they save no value; they show text, HTML or a link in the form.</p>
+
+<h3 id="f-content">content</h3>
+<p>Free HTML in the form, static or from a callback.</p>
+<figure><a href="img/field-content.png"><img src="img/field-content.png" alt="Content field with a title and HTML" loading="lazy"></a></figure>
+<pre><code>// Static.
+array(
+	'type'    => 'content',
+	'title'   => 'Help',
+	'content' => '&lt;p&gt;Read the &lt;a href="https://example.com/docs/"&gt;documentation&lt;/a&gt;.&lt;/p&gt;',
+),
+
+// From a callback: it returns the HTML (called when the form is shown).
+array(
+	'type'     => 'content',
+	'title'    => 'Status',
+	'callback' => array(
+		'function' => 'prefix_render_status',   // Any callable.
+		'args'     => array( 'short' => true ),  // One argument (optional).
+	),
+),</code></pre>
+<p>With a <code>callback</code> its result replaces <code>content</code>. The field also takes <code>class</code> and <code>attributes</code> for its <code>&lt;div&gt;</code>.</p>
+<div class="callout warn"><p>The HTML is printed as it is. Escape all dynamic values in your content or callback (<code>esc_html()</code>, <code>esc_url()</code> …).</p></div>
+
+<h3 id="f-notice">notice</h3>
+<p>A colored message box. Like <code>content</code>, with <code>content</code> or <code>callback</code>; the color comes from <code>class</code>.</p>
+<div class="figs">
+<figure><a href="img/field-notice.png"><img src="img/field-notice.png" alt="Blue info notice" loading="lazy"></a><figcaption><code>'class' =&gt; 'info'</code>.</figcaption></figure>
+<figure><a href="img/field-notice-2.png"><img src="img/field-notice-2.png" alt="Red danger notice" loading="lazy"></a><figcaption><code>'class' =&gt; 'danger'</code>.</figcaption></figure>
+</div>
+<pre><code>array(
+	'type'    => 'notice',
+	'class'   => 'warning',    // info, primary, secondary, success, warning, danger
+	'content' => 'The cache is cleared when you save.',
+),</code></pre>
+
+<h3 id="f-card">card</h3>
+<p>A box with an optional header and footer.</p>
+<figure><a href="img/field-card.png"><img src="img/field-card.png" alt="Card with header, content and footer" loading="lazy"></a></figure>
+<pre><code>array(
+	'type'    => 'card',
+	'title'   => 'Card',
+	'header'  => 'Card header',
+	'content' => 'Card content',
+	'footer'  => 'Card footer',
+),</code></pre>
+<p>All parts are HTML; <code>class</code> adds classes to the card.</p>
+
+<h3 id="f-button">button</h3>
+<p>A link that looks like a button, e.g. to another admin page or to documentation.</p>
+<figure><a href="img/field-button.png"><img src="img/field-button.png" alt="Button field" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>href</code></td><td><code>''</code></td><td class="wrap">Target URL.</td></tr>
+    <tr><td><code>value</code></td><td>"button"</td><td class="wrap">Text of the button.</td></tr>
+    <tr><td><code>target</code></td><td><code>'_self'</code></td><td class="wrap"><code>'_blank'</code> opens a new tab.</td></tr>
+    <tr><td><code>btn-class</code></td><td><code>'exopite-sof-btn'</code></td><td class="wrap">Class of the button.</td></tr>
+    <tr><td><code>btn-id</code></td><td><code>''</code></td><td class="wrap">Id of the button, e.g. to attach your own JavaScript.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'type'    => 'button',
+	'title'   => 'Logs',
+	'options' => array(
+		'href'   => admin_url( 'tools.php?page=prefix-logs' ),
+		'value'  => 'Open the log',
+	),
+),</code></pre>
+
+<h3 id="f-backup">backup</h3>
+<p>Options page only: export, import and reset of all values of the page.</p>
+<figure><a href="img/field-backup.png"><img src="img/field-backup.png" alt="Backup field with import, export and reset" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'    => 'backup',
+	'type'  => 'backup',
+	'title' => 'Import, export and reset',
+),</code></pre>
+<ul>
+  <li><strong>Export</strong>: the text box shows all values as an encoded string; "Download Backup" saves it as a file.</li>
+  <li><strong>Import</strong>: paste such a string and click "Import a Backup": the current values are replaced (after a confirmation).</li>
+  <li><strong>Reset</strong>: "Reset All Options" deletes the option of the page (after a confirmation); the form shows the defaults again.</li>
+</ul>
+<p>All three need the <code>capability</code> of the page and a nonce, and only change the option of this page. The export contains every value, also those of <code>password</code> fields: treat backup strings like the settings themselves.</p>
+
+<h3 id="f-meta">meta</h3>
+<p>Metabox only: shows the value of another post meta key of the edited post, read only (for debugging or to show data of another plugin).</p>
+<pre><code>array(
+	'id'       => 'order_data',
+	'type'     => 'meta',
+	'title'    => 'Order data',
+	'meta-key' => '_order_data',
+),</code></pre>
+</section>

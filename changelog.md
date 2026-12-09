@@ -1,5 +1,10 @@
 ### CHANGELOG
 
+= 20261209 - 2026-12-09 =
+* Fix: changes made in the filter exopite_sof_save_options were lost on saving; exopite_sof_save_menu_options and exopite_sof_save_meta_options (and their actions) now get the filtered values
+* New HTML documentation in docs/ (guide, reference of every field type with screenshots, hooks, security, development), built from docs/_src; screenshot script docs/_src/screenshots.mjs
+* README: hook list with the real hook names (exopite_sof_config_{id}, exopite_sof_options_{id}, meta and form hooks) and the missing hooks, link to the documentation
+
 = 20261208 - 2026-12-08 =
 * Fix: image field: no PHP warning and no broken preview if the saved image was deleted or is not in the media library (from PR #40)
 * Fix: TinyMCE editors inside groups get unique ids: two groups with the same editor field id, or two non-repeater groups with an editor, no longer collide (based on PR #40). Editors outside groups keep their ids.

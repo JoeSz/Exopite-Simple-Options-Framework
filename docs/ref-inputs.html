@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>8. Fields: text and numbers – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li class="is-current"><a href="ref-inputs.html" aria-current="page">8. Fields: text and numbers</a>
+      <ul class="toc-sections">
+        <li><a href="#f-text">8.1 text</a></li>
+        <li><a href="#f-textarea">8.2 textarea</a></li>
+        <li><a href="#f-password">8.3 password</a></li>
+        <li><a href="#f-hidden">8.4 hidden</a></li>
+        <li><a href="#f-number">8.5 number</a></li>
+        <li><a href="#f-range">8.6 range</a></li>
+      </ul>
+    </li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part II – Reference <span aria-hidden="true">›</span> <span aria-current="page">8. Fields: text and numbers</span></nav>
+<section class="top" id="ref-inputs">
+<h1>8. Fields: text and numbers</h1>
+<p class="lead"><code>text</code>, <code>textarea</code>, <code>password</code>, <code>hidden</code>, <code>number</code> and <code>range</code>. All of them accept the common keys of <a href="fields.html">7</a>; the tables below list only the keys of the type itself.</p>
+
+<h2 id="f-text">8.1 text</h2>
+<p>A single line input. For an e-mail address or a URL use a text field with an own <code>sanitize</code> callback (<code>'sanitize_email'</code>, <code>'esc_url_raw'</code>).</p>
+<figure><a href="img/field-text.png"><img src="img/field-text.png" alt="Text field with a title and a description" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'          => 'title',
+	'type'        => 'text',
+	'title'       => 'Text',
+	'description' => 'Field description',
+	'default'     => 'Default text',
+	'attributes'  => array( 'placeholder' => 'Placeholder' ),
+),</code></pre>
+<p><strong>Saved value:</strong> string, <code>sanitize_text_field()</code>. <code>prepend</code> / <code>append</code> work on this field (see <a href="fields.html#fields-texts">7.3</a>).</p>
+
+<h2 id="f-textarea">8.2 textarea</h2>
+<figure><a href="img/field-textarea.png"><img src="img/field-textarea.png" alt="Textarea" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'         => 'intro',
+	'type'       => 'textarea',
+	'title'      => 'Textarea',
+	'default'    => "Line 1\nLine 2",
+	'attributes' => array( 'rows' => 4 ),
+),</code></pre>
+<p><strong>Saved value:</strong> string with line breaks. HTML is allowed as in a post (<code>wp_kses()</code> with the allowed post HTML); escape it when you print it.</p>
+
+<h2 id="f-password">8.3 password</h2>
+<figure><a href="img/field-password.png"><img src="img/field-password.png" alt="Password field" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'    => 'api_key',
+	'type'  => 'password',
+	'title' => 'API key',
+),</code></pre>
+<p><strong>Saved value:</strong> string.</p>
+<div class="callout warn"><p>The value is only hidden in the form; it is saved as plain text in the database and is part of the export of a <code>backup</code> field. Do not use it for passwords of users; for API keys consider encrypting the value yourself (filter <code>exopite_sof_sanitize_value</code>).</p></div>
+
+<h2 id="f-hidden">8.4 hidden</h2>
+<p>A hidden input; the row is not shown. Useful for a value your code sets with <code>default</code> or JavaScript.</p>
+<pre><code>array(
+	'id'      => 'schema_version',
+	'type'    => 'hidden',
+	'default' => '2',
+),</code></pre>
+<p><strong>Saved value:</strong> string.</p>
+
+<h2 id="f-number">8.5 number</h2>
+<figure><a href="img/field-number.png"><img src="img/field-number.png" alt="Number field with the unit px" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>min</code>, <code>max</code></td><td class="wrap">Limits; also enforced when saving.</td></tr>
+    <tr><td><code>step</code></td><td class="wrap">Step of the arrows, e.g. <code>0.5</code>.</td></tr>
+    <tr><td><code>unit</code></td><td class="wrap">Text behind the input, e.g. <code>'px'</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'width',
+	'type'    => 'number',
+	'title'   => 'Number (0 to 100)',
+	'min'     => 0,
+	'max'     => 100,
+	'step'    => 1,
+	'unit'    => 'px',
+	'default' => 10,
+),</code></pre>
+<p><strong>Saved value:</strong> number (as string); not numeric input becomes <code>0</code>, values outside <code>min</code> / <code>max</code> are set to the limit.</p>
+
+<h2 id="f-range">8.6 range</h2>
+<p>A slider with a number input next to it. Same keys and saved value as <code>number</code>.</p>
+<figure><a href="img/field-range.png"><img src="img/field-range.png" alt="Range slider with a number input" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'opacity',
+	'type'    => 'range',
+	'title'   => 'Range',
+	'min'     => 0,
+	'max'     => 100,
+	'unit'    => '%',
+	'default' => 20,
+),</code></pre>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="fields.html"><span>Previous</span>7. Common field keys</a><a class="pager-next" rel="next" href="ref-choices.html"><span>Next</span>9. Fields: choices</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

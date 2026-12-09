@@ -1,0 +1,56 @@
+<section class="top" id="ref-colors">
+<h2>Fields: colors and dates</h2>
+<p class="lead"><code>color</code>, <code>color_wp</code> and <code>date</code>.</p>
+
+<h3 id="f-color">color</h3>
+<p>A color picker (minicolors), or the browser's own color input.</p>
+<figure><a href="img/field-color.png"><img src="img/field-color.png" alt="Color field with the minicolors picker" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>rgba</code></td><td><code>false</code></td><td class="wrap"><code>true</code>: with an opacity slider.</td></tr>
+    <tr><td><code>format</code></td><td><code>'rgb'</code></td><td class="wrap"><code>'rgb'</code> or <code>'hex'</code>: format of the saved value.</td></tr>
+    <tr><td><code>control</code></td><td><code>'saturation'</code></td><td class="wrap">Type of the picker: <code>'hue'</code>, <code>'brightness'</code>, <code>'saturation'</code> or <code>'wheel'</code>.</td></tr>
+    <tr><td><code>picker</code></td><td>–</td><td class="wrap"><code>'html5'</code>: the browser's color input (<code>&lt;input type="color"&gt;</code>, hex only) instead of minicolors.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'accent',
+	'type'    => 'color',
+	'title'   => 'Accent color',
+	'rgba'    => true,
+	'default' => 'rgba(34, 113, 177, 1)',
+),</code></pre>
+<p><strong>Saved value:</strong> the color as string, e.g. <code>'#2271b1'</code> or <code>'rgba(34, 113, 177, 0.5)'</code>.</p>
+
+<h3 id="f-color_wp">color_wp</h3>
+<p>The color picker of WordPress (Iris), with an opacity slider if <code>'rgba' =&gt; true</code>.</p>
+<figure><a href="img/field-color_wp.png"><img src="img/field-color_wp.png" alt="WordPress color picker button" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'background',
+	'type'    => 'color_wp',
+	'title'   => 'Background',
+	'rgba'    => true,
+	'default' => '#ffffff',
+),</code></pre>
+<p><strong>Saved value:</strong> the color as string.</p>
+<div class="callout warn"><p>The WordPress color picker does not work inside a repeater group (new items are clones of a template). Use <code>color</code> there.</p></div>
+
+<h3 id="f-date">date</h3>
+<p>A date input with the jQuery UI datepicker of WordPress, or the browser's own date input.</p>
+<figure><a href="img/field-date.png"><img src="img/field-date.png" alt="Date field" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>format</code></td><td><code>'mm/dd/yy'</code></td><td class="wrap">Format of the datepicker (jQuery UI notation: <code>yy</code> = 4 digit year, <code>mm</code> month, <code>dd</code> day), e.g. <code>'yy-mm-dd'</code>.</td></tr>
+    <tr><td><code>picker</code></td><td><code>'datepicker'</code></td><td class="wrap"><code>'html5'</code>: the browser's date input (<code>&lt;input type="date"&gt;</code>); the value is then always <code>YYYY-MM-DD</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'     => 'start',
+	'type'   => 'date',
+	'title'  => 'Start date',
+	'format' => 'yy-mm-dd',
+),</code></pre>
+<p><strong>Saved value:</strong> the date as string in the chosen format. <code>'yy-mm-dd'</code> (or <code>html5</code>) gives <code>2026-12-31</code>, which sorts correctly and can be read with <code>strtotime()</code>.</p>
+</section>

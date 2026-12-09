@@ -1,0 +1,82 @@
+<section class="top" id="ref-inputs">
+<h2>Fields: text and numbers</h2>
+<p class="lead"><code>text</code>, <code>textarea</code>, <code>password</code>, <code>hidden</code>, <code>number</code> and <code>range</code>. All of them accept the common keys of <a href="#fields">7</a>; the tables below list only the keys of the type itself.</p>
+
+<h3 id="f-text">text</h3>
+<p>A single line input. For an e-mail address or a URL use a text field with an own <code>sanitize</code> callback (<code>'sanitize_email'</code>, <code>'esc_url_raw'</code>).</p>
+<figure><a href="img/field-text.png"><img src="img/field-text.png" alt="Text field with a title and a description" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'          => 'title',
+	'type'        => 'text',
+	'title'       => 'Text',
+	'description' => 'Field description',
+	'default'     => 'Default text',
+	'attributes'  => array( 'placeholder' => 'Placeholder' ),
+),</code></pre>
+<p><strong>Saved value:</strong> string, <code>sanitize_text_field()</code>. <code>prepend</code> / <code>append</code> work on this field (see <a href="#fields-texts">7.3</a>).</p>
+
+<h3 id="f-textarea">textarea</h3>
+<figure><a href="img/field-textarea.png"><img src="img/field-textarea.png" alt="Textarea" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'         => 'intro',
+	'type'       => 'textarea',
+	'title'      => 'Textarea',
+	'default'    => "Line 1\nLine 2",
+	'attributes' => array( 'rows' => 4 ),
+),</code></pre>
+<p><strong>Saved value:</strong> string with line breaks. HTML is allowed as in a post (<code>wp_kses()</code> with the allowed post HTML); escape it when you print it.</p>
+
+<h3 id="f-password">password</h3>
+<figure><a href="img/field-password.png"><img src="img/field-password.png" alt="Password field" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'    => 'api_key',
+	'type'  => 'password',
+	'title' => 'API key',
+),</code></pre>
+<p><strong>Saved value:</strong> string.</p>
+<div class="callout warn"><p>The value is only hidden in the form; it is saved as plain text in the database and is part of the export of a <code>backup</code> field. Do not use it for passwords of users; for API keys consider encrypting the value yourself (filter <code>exopite_sof_sanitize_value</code>).</p></div>
+
+<h3 id="f-hidden">hidden</h3>
+<p>A hidden input; the row is not shown. Useful for a value your code sets with <code>default</code> or JavaScript.</p>
+<pre><code>array(
+	'id'      => 'schema_version',
+	'type'    => 'hidden',
+	'default' => '2',
+),</code></pre>
+<p><strong>Saved value:</strong> string.</p>
+
+<h3 id="f-number">number</h3>
+<figure><a href="img/field-number.png"><img src="img/field-number.png" alt="Number field with the unit px" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>min</code>, <code>max</code></td><td class="wrap">Limits; also enforced when saving.</td></tr>
+    <tr><td><code>step</code></td><td class="wrap">Step of the arrows, e.g. <code>0.5</code>.</td></tr>
+    <tr><td><code>unit</code></td><td class="wrap">Text behind the input, e.g. <code>'px'</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'width',
+	'type'    => 'number',
+	'title'   => 'Number (0 to 100)',
+	'min'     => 0,
+	'max'     => 100,
+	'step'    => 1,
+	'unit'    => 'px',
+	'default' => 10,
+),</code></pre>
+<p><strong>Saved value:</strong> number (as string); not numeric input becomes <code>0</code>, values outside <code>min</code> / <code>max</code> are set to the limit.</p>
+
+<h3 id="f-range">range</h3>
+<p>A slider with a number input next to it. Same keys and saved value as <code>number</code>.</p>
+<figure><a href="img/field-range.png"><img src="img/field-range.png" alt="Range slider with a number input" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'opacity',
+	'type'    => 'range',
+	'title'   => 'Range',
+	'min'     => 0,
+	'max'     => 100,
+	'unit'    => '%',
+	'default' => 20,
+),</code></pre>
+</section>

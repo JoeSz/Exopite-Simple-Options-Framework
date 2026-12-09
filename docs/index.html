@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html" class="is-current" aria-current="page">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<section class="top" id="index">
+<h1>Exopite Simple Options Framework</h1>
+<p class="lead">A lightweight framework to build options pages and metaboxes for WordPress plugins and themes. You describe the fields in a PHP array, the framework renders the form, sanitizes and saves the values.</p>
+<p>This documentation has three parts:</p>
+<ul>
+  <li><strong>Part I – Guide</strong>: what the framework does, installation, the first options page and metabox, all configuration keys, reading the saved values (also per language), the keys every field has, sanitizing and dependencies.</li>
+  <li><strong>Part II – Reference</strong>: every field type with a screenshot, its keys, an example and the format of its saved value.</li>
+  <li><strong>Part III – Development</strong>: all hooks, security, the folder structure, the build of the assets and this documentation, and how to contribute.</li>
+</ul>
+<div class="callout"><p>Version 20261209. The screenshots come from the example plugin <code>exopite-simple-options-example</code> in the repository, which uses every field type.</p></div>
+<h2>Part I – Guide</h2>
+<ul class="chapter-list">
+  <li><a href="overview.html">1. Overview</a><span>What it is · Features · Options page and metabox · Requirements · License and credits</span></li>
+  <li><a href="install.html">2. Installation</a><span>Install the plugin · The example plugin · Plugins and themes that use the framework · Old plugins with a bundled copy</span></li>
+  <li><a href="quickstart.html">3. Quick start</a><span>Create the form on init · Sections and fields · Read the value · A metabox instead</span></li>
+  <li><a href="options.html">4. Options page</a><span>Configuration · Top level or sub menu · Header, tabs and saving · Links in the plugin list</span></li>
+  <li><a href="metabox.html">5. Metabox</a><span>Configuration · One array or &quot;simple&quot; · Saving</span></li>
+  <li><a href="values.html">6. Reading the values</a><span>Where the values are · Before the first save: defaults · get_exopite_sof_option() · Values per language</span></li>
+  <li><a href="fields.html">7. Common field keys</a><span>Overview · Default values · Labels and help texts · Attributes and CSS classes · Sanitizing and validation · Dependencies</span></li>
+</ul>
+<h2>Part II – Reference</h2>
+<ul class="chapter-list">
+  <li><a href="ref-inputs.html">8. Fields: text and numbers</a><span>text · textarea · password · hidden · number · range</span></li>
+  <li><a href="ref-choices.html">9. Fields: choices</a><span>checkbox · switcher · radio · select · button_bar · tap_list · image_select</span></li>
+  <li><a href="ref-colors.html">10. Fields: colors and dates</a><span>color · color_wp · date</span></li>
+  <li><a href="ref-media.html">11. Fields: media</a><span>image · gallery · video · upload · attached</span></li>
+  <li><a href="ref-editors.html">12. Fields: editors and typography</a><span>editor · ace_editor · typography</span></li>
+  <li><a href="ref-layout.html">13. Fields: groups and layout</a><span>group · fieldset · tab · accordion</span></li>
+  <li><a href="ref-content.html">14. Fields: content, buttons, backup</a><span>content · notice · card · button · backup · meta</span></li>
+</ul>
+<h2>Part III – Development</h2>
+<ul class="chapter-list">
+  <li><a href="hooks.html">15. Hooks</a><span>Configuration and fields · Reading the saved values · Rendering the form · Saving · Fonts and languages · Framework loaded</span></li>
+  <li><a href="security.html">16. Security</a><span>What the framework does · What your code must do · Fields that need care · Report a vulnerability</span></li>
+  <li><a href="development.html">17. Development</a><span>Repository · Build the assets · Coding standards · A new field type · Build this documentation · Versions and contributing</span></li>
+</ul>
+
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-next" rel="next" href="overview.html"><span>Next</span>1. Overview</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

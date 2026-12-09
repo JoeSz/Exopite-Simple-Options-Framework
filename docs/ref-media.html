@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>11. Fields: media – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li class="is-current"><a href="ref-media.html" aria-current="page">11. Fields: media</a>
+      <ul class="toc-sections">
+        <li><a href="#f-image">11.1 image</a></li>
+        <li><a href="#f-gallery">11.2 gallery</a></li>
+        <li><a href="#f-video">11.3 video</a></li>
+        <li><a href="#f-upload">11.4 upload</a></li>
+        <li><a href="#f-attached">11.5 attached</a></li>
+      </ul>
+    </li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part II – Reference <span aria-hidden="true">›</span> <span aria-current="page">11. Fields: media</span></nav>
+<section class="top" id="ref-media">
+<h1>11. Fields: media</h1>
+<p class="lead"><code>image</code>, <code>gallery</code>, <code>video</code>, <code>upload</code> and <code>attached</code>. They use the media library of WordPress; the user needs the capability <code>upload_files</code> to add files.</p>
+
+<h2 id="f-image">11.1 image</h2>
+<p>One image from the media library, with a preview and a remove button. The URL can also be typed or pasted.</p>
+<figure><a href="img/field-image.png"><img src="img/field-image.png" alt="Image field with an input and a button" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>add_title</code></td><td class="wrap">Text of the button; default "Add Image".</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'        => 'logo',
+	'type'      => 'image',
+	'title'     => 'Logo',
+	'add_title' => 'Choose image',
+),</code></pre>
+<p><strong>Saved value:</strong> the URL of the image (full size). To get another size, find the attachment with <code>attachment_url_to_postid()</code>.</p>
+
+<h2 id="f-gallery">11.2 gallery</h2>
+<p>Several images from the media library; they can be sorted by drag and drop and removed one by one.</p>
+<figure><a href="img/field-gallery.png"><img src="img/field-gallery.png" alt="Gallery field with the add button" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>add_button</code></td><td>"Add to gallery"</td><td class="wrap">Text of the button.</td></tr>
+    <tr><td><code>media_frame_title</code></td><td>"Select images for gallery"</td><td class="wrap">Title of the media dialog.</td></tr>
+    <tr><td><code>media_frame_button</code></td><td>"Add"</td><td class="wrap">Button of the media dialog.</td></tr>
+    <tr><td><code>media_type</code></td><td><code>'image'</code></td><td class="wrap">Type of the files in the dialog.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'    => 'slides',
+	'type'  => 'gallery',
+	'title' => 'Slides',
+),</code></pre>
+<p><strong>Saved value:</strong> the attachment IDs, comma separated, e.g. <code>'12,15,9'</code>:</p>
+<pre><code>$ids = array_filter( array_map( 'absint', explode( ',', $options['slides'] ?? '' ) ) );
+foreach ( $ids as $id ) {
+	echo wp_get_attachment_image( $id, 'medium' );
+}</code></pre>
+
+<h2 id="f-video">11.3 video</h2>
+<p>A video URL with a preview: a file (mp4, webm …) is shown in a <code>&lt;video&gt;</code> player, a URL of a video service (YouTube, Vimeo and every other <a href="https://wordpress.org/documentation/article/embeds/">oEmbed provider of WordPress</a>) with its embed code.</p>
+<figure><a href="img/field-video.png"><img src="img/field-video.png" alt="Video field with a preview area and the URL input" loading="lazy"></a><figcaption>Preview (here replaced by a gray area) and URL input.</figcaption></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>oembed</code></td><td><code>false</code></td><td class="wrap"><code>true</code>: the URL is a video service, shown with <code>wp_oembed_get()</code>. <code>false</code>: a video file.</td></tr>
+    <tr><td><code>input</code></td><td><code>true</code></td><td class="wrap"><code>false</code>: no input, only the preview of the <code>default</code> URL (nothing is saved).</td></tr>
+    <tr><td><code>loop</code>, <code>autoplay</code>, <code>muted</code>, <code>controls</code></td><td><code>''</code>, <code>''</code>, <code>'muted'</code>, <code>'controls'</code></td><td class="wrap">Attributes of the <code>&lt;video&gt;</code> player of a file; <code>''</code> switches one off.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'intro_video',
+	'type'    => 'video',
+	'title'   => 'Intro video',
+	'options' => array( 'oembed' => true ),
+),</code></pre>
+<p><strong>Saved value:</strong> the URL. On the front end: <code>wp_oembed_get( $url )</code> or <code>wp_video_shortcode( array( 'src' =&gt; $url ) )</code>.</p>
+
+<h2 id="f-upload">11.4 upload</h2>
+<p>Uploads files into the media library with drag and drop (Fine Uploader). In a metabox the files can be attached to the edited post.</p>
+<figure><a href="img/field-upload.png"><img src="img/field-upload.png" alt="Upload field with a drop area" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>attach</code></td><td><code>false</code></td><td class="wrap">Metabox: attach the uploaded files to the edited post (they then show up in an <code>attached</code> field).</td></tr>
+    <tr><td><code>filecount</code></td><td><code>1</code></td><td class="wrap">Maximum number of files at once.</td></tr>
+    <tr><td><code>allowed</code></td><td>all</td><td class="wrap">Allowed file extensions, e.g. <code>array( 'jpg', 'png', 'pdf' )</code>; only extensions WordPress allows anyway.</td></tr>
+    <tr><td><code>maxsize</code></td><td>server limit</td><td class="wrap">Maximum file size in bytes (not above the server's upload limit).</td></tr>
+    <tr><td><code>auto-upload</code></td><td><code>false</code></td><td class="wrap"><code>true</code>: upload right after choosing; else with the upload button.</td></tr>
+    <tr><td><code>delete-enabled</code>, <code>delete-force-confirm</code></td><td><code>true</code>, <code>true</code></td><td class="wrap">Allow deleting an uploaded file, with a confirmation.</td></tr>
+    <tr><td><code>retry-enable-auto</code>, <code>retry-max-auto-attempts</code>, <code>retry-auto-attempt-delay</code></td><td><code>true</code>, <code>1</code>, <code>2</code></td><td class="wrap">Retry a failed upload automatically, how often, after how many seconds.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'documents',
+	'type'    => 'upload',
+	'title'   => 'Documents',
+	'options' => array(
+		'attach'    => true,
+		'filecount' => 5,
+		'allowed'   => array( 'pdf', 'docx' ),
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> none; the files are attachments in the media library. Uploading needs <code>upload_files</code>, attaching <code>edit_post</code> for the post.</p>
+
+<h2 id="f-attached">11.5 attached</h2>
+<p>Metabox only: shows the files attached to the edited post (e.g. uploaded with an <code>upload</code> field with <code>attach</code>), with a button to delete a file.</p>
+<pre><code>array(
+	'id'      => 'attached_images',
+	'type'    => 'attached',
+	'title'   => 'Attached images',
+	'options' => array( 'type' => 'image' ),   // MIME type: 'image', 'application/pdf' ...
+),</code></pre>
+<p><strong>Saved value:</strong> none. Deleting removes the attachment from the media library (needs <code>delete_post</code> for the attachment).</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="ref-colors.html"><span>Previous</span>10. Fields: colors and dates</a><a class="pager-next" rel="next" href="ref-editors.html"><span>Next</span>12. Fields: editors and typography</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

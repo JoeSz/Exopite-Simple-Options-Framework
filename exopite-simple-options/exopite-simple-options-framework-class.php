@@ -71,7 +71,7 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework' ) ) :
 		 *
 		 * @var string
 		 */
-		const VERSION = '20261208';
+		const VERSION = '20261209';
 
 		/**
 		 *
@@ -1276,9 +1276,10 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework' ) ) :
 
 			if ( $this->is_menu() ) {
 
-				// These actions and filters only for options menu.
-				$valid = apply_filters( 'exopite_sof_save_menu_options', $section_fields_with_values, $this->unique );
-				do_action( 'exopite_sof_do_save_menu_options', $section_fields_with_values, $this->unique );
+				// These actions and filters only for options menu. The filter gets the values of
+				// exopite_sof_save_options, so changes made there are not lost.
+				$valid = apply_filters( 'exopite_sof_save_menu_options', $valid, $this->unique );
+				do_action( 'exopite_sof_do_save_menu_options', $valid, $this->unique );
 
 				return $valid;
 			}
@@ -1293,8 +1294,8 @@ if ( ! class_exists( 'Exopite_Simple_Options_Framework' ) ) :
 				 */
 				if ( isset( $post_id ) ) {
 
-					$valid = apply_filters( 'exopite_sof_save_meta_options', $section_fields_with_values, $this->unique, $post_id );
-					do_action( 'exopite_sof_do_save_meta_options', $section_fields_with_values, $this->unique, $post_id );
+					$valid = apply_filters( 'exopite_sof_save_meta_options', $valid, $this->unique, $post_id );
+					do_action( 'exopite_sof_do_save_meta_options', $valid, $this->unique, $post_id );
 
 					if ( $this->is_options_simple() ) {
 

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>10. Fields: colors and dates – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li class="is-current"><a href="ref-colors.html" aria-current="page">10. Fields: colors and dates</a>
+      <ul class="toc-sections">
+        <li><a href="#f-color">10.1 color</a></li>
+        <li><a href="#f-color_wp">10.2 color_wp</a></li>
+        <li><a href="#f-date">10.3 date</a></li>
+      </ul>
+    </li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part II – Reference <span aria-hidden="true">›</span> <span aria-current="page">10. Fields: colors and dates</span></nav>
+<section class="top" id="ref-colors">
+<h1>10. Fields: colors and dates</h1>
+<p class="lead"><code>color</code>, <code>color_wp</code> and <code>date</code>.</p>
+
+<h2 id="f-color">10.1 color</h2>
+<p>A color picker (minicolors), or the browser's own color input.</p>
+<figure><a href="img/field-color.png"><img src="img/field-color.png" alt="Color field with the minicolors picker" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>rgba</code></td><td><code>false</code></td><td class="wrap"><code>true</code>: with an opacity slider.</td></tr>
+    <tr><td><code>format</code></td><td><code>'rgb'</code></td><td class="wrap"><code>'rgb'</code> or <code>'hex'</code>: format of the saved value.</td></tr>
+    <tr><td><code>control</code></td><td><code>'saturation'</code></td><td class="wrap">Type of the picker: <code>'hue'</code>, <code>'brightness'</code>, <code>'saturation'</code> or <code>'wheel'</code>.</td></tr>
+    <tr><td><code>picker</code></td><td>–</td><td class="wrap"><code>'html5'</code>: the browser's color input (<code>&lt;input type="color"&gt;</code>, hex only) instead of minicolors.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'accent',
+	'type'    => 'color',
+	'title'   => 'Accent color',
+	'rgba'    => true,
+	'default' => 'rgba(34, 113, 177, 1)',
+),</code></pre>
+<p><strong>Saved value:</strong> the color as string, e.g. <code>'#2271b1'</code> or <code>'rgba(34, 113, 177, 0.5)'</code>.</p>
+
+<h2 id="f-color_wp">10.2 color_wp</h2>
+<p>The color picker of WordPress (Iris), with an opacity slider if <code>'rgba' =&gt; true</code>.</p>
+<figure><a href="img/field-color_wp.png"><img src="img/field-color_wp.png" alt="WordPress color picker button" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'background',
+	'type'    => 'color_wp',
+	'title'   => 'Background',
+	'rgba'    => true,
+	'default' => '#ffffff',
+),</code></pre>
+<p><strong>Saved value:</strong> the color as string.</p>
+<div class="callout warn"><p>The WordPress color picker does not work inside a repeater group (new items are clones of a template). Use <code>color</code> there.</p></div>
+
+<h2 id="f-date">10.3 date</h2>
+<p>A date input with the jQuery UI datepicker of WordPress, or the browser's own date input.</p>
+<figure><a href="img/field-date.png"><img src="img/field-date.png" alt="Date field" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>format</code></td><td><code>'mm/dd/yy'</code></td><td class="wrap">Format of the datepicker (jQuery UI notation: <code>yy</code> = 4 digit year, <code>mm</code> month, <code>dd</code> day), e.g. <code>'yy-mm-dd'</code>.</td></tr>
+    <tr><td><code>picker</code></td><td><code>'datepicker'</code></td><td class="wrap"><code>'html5'</code>: the browser's date input (<code>&lt;input type="date"&gt;</code>); the value is then always <code>YYYY-MM-DD</code>.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'     => 'start',
+	'type'   => 'date',
+	'title'  => 'Start date',
+	'format' => 'yy-mm-dd',
+),</code></pre>
+<p><strong>Saved value:</strong> the date as string in the chosen format. <code>'yy-mm-dd'</code> (or <code>html5</code>) gives <code>2026-12-31</code>, which sorts correctly and can be read with <code>strtotime()</code>.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="ref-choices.html"><span>Previous</span>9. Fields: choices</a><a class="pager-next" rel="next" href="ref-media.html"><span>Next</span>11. Fields: media</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>5. Metabox – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li class="is-current"><a href="metabox.html" aria-current="page">5. Metabox</a>
+      <ul class="toc-sections">
+        <li><a href="#metabox-config">5.1 Configuration</a></li>
+        <li><a href="#metabox-simple">5.2 One array or &quot;simple&quot;</a></li>
+        <li><a href="#metabox-save">5.3 Saving</a></li>
+      </ul>
+    </li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part I – Guide <span aria-hidden="true">›</span> <span aria-current="page">5. Metabox</span></nav>
+<section class="top" id="metabox">
+<h1>5. Metabox</h1>
+<p class="lead">With <code>'type' =&gt; 'metabox'</code> the framework adds a box to the edit screen of the post types you list and saves the fields as post meta of the edited post.</p>
+
+<h2 id="metabox-config">5.1 Configuration</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>type</code></td><td>–</td><td class="wrap"><strong>Required.</strong> <code>'metabox'</code>.</td></tr>
+    <tr><td><code>id</code></td><td>–</td><td class="wrap"><strong>Required.</strong> Id of the box and the post meta key of the saved array. Use a unique, prefixed name.</td></tr>
+    <tr><td><code>post_types</code></td><td><code>array( 'post' )</code></td><td class="wrap">Post types that get the box, e.g. <code>array( 'post', 'page', 'book' )</code>.</td></tr>
+    <tr><td><code>title</code></td><td><code>''</code></td><td class="wrap">Title of the box.</td></tr>
+    <tr><td><code>capability</code></td><td><code>'edit_posts'</code></td><td class="wrap">Capability needed to save the values of the box; saving also checks <code>edit_post</code> for the edited post. The box itself is shown to everyone who can edit the post.</td></tr>
+    <tr><td><code>context</code></td><td><code>'advanced'</code></td><td class="wrap">Where the box is: <code>'normal'</code>, <code>'advanced'</code> (main column) or <code>'side'</code> (sidebar).</td></tr>
+    <tr><td><code>priority</code></td><td><code>'default'</code></td><td class="wrap"><code>'high'</code>, <code>'core'</code>, <code>'default'</code> or <code>'low'</code>, as for <code>add_meta_box()</code>.</td></tr>
+    <tr><td><code>tabbed</code></td><td><code>true</code></td><td class="wrap">Sections as tabs (with more than one section).</td></tr>
+    <tr><td><code>options</code></td><td><code>false</code></td><td class="wrap"><code>'simple'</code>: every field is saved as its own post meta key (see <a href="#metabox-simple">5.2</a>).</td></tr>
+    <tr><td><code>multilang</code></td><td><code>false</code></td><td class="wrap">Only for qTranslate-X and WP Multilang: values per language. With WPML and Polylang every translation is its own post, so leave it off.</td></tr>
+  </tbody>
+</table></div>
+<p>The defaults can be changed for every metabox of the site with the filter <code>exopite_sof_filter_config_default_metabox_array</code>.</p>
+<pre><code>$config = array(
+	'type'       => 'metabox',
+	'id'         => 'prefix_book',
+	'post_types' => array( 'book' ),
+	'title'      => 'Book details',
+	'capability' => 'edit_posts',
+	'context'    => 'normal',
+	'priority'   => 'high',
+);
+new Exopite_Simple_Options_Framework( $config, $fields );</code></pre>
+<figure><a href="img/metabox-exopite_sof_example_meta.png"><img src="img/metabox-exopite_sof_example_meta.png" alt="Metabox with tabs on the edit screen of a page" loading="lazy"></a><figcaption>A metabox with three sections as tabs (example plugin).</figcaption></figure>
+
+<h2 id="metabox-simple">5.2 One array or "simple"</h2>
+<div class="tbl"><table>
+  <thead><tr><th>Mode</th><th class="wrap">Saved as</th><th class="wrap">Read with</th></tr></thead>
+  <tbody>
+    <tr><td>default</td><td class="wrap">One post meta key <code>id</code> with an array of all fields.</td><td class="wrap"><code>$meta = get_post_meta( $post_id, 'prefix_book', true );</code><br><code>$isbn = $meta['isbn'] ?? '';</code></td></tr>
+    <tr><td><code>'options' =&gt; 'simple'</code></td><td class="wrap">One post meta key per field; the field <code>id</code> is the meta key.</td><td class="wrap"><code>$isbn = get_post_meta( $post_id, 'prefix_isbn', true );</code></td></tr>
+  </tbody>
+</table></div>
+<p>Use "simple" if you want to search, filter or sort posts by a value: a serialized array cannot be sorted with <code>WP_Query</code> or SQL, a single meta key can:</p>
+<pre><code>$books = new WP_Query( array(
+	'post_type' => 'book',
+	'meta_key'  => 'prefix_year',
+	'orderby'   => 'meta_value_num',
+	'order'     => 'DESC',
+) );</code></pre>
+<div class="callout warn"><p><span class="label">Field ids are meta keys:</span> in a "simple" metabox the ids share one namespace with all other post meta of the site. Prefix them (<code>prefix_isbn</code>, not <code>isbn</code>), and do not start them with an underscore unless the value should be hidden from the "Custom Fields" box.</p></div>
+<figure class="narrow"><a href="img/metabox-exopite_sof_example_simple.png"><img src="img/metabox-exopite_sof_example_simple.png" alt="Small metabox in the sidebar" loading="lazy"></a><figcaption>A "simple" metabox in the sidebar (<code>'context' =&gt; 'side'</code>).</figcaption></figure>
+
+<h2 id="metabox-save">5.3 Saving</h2>
+<p>The box is saved together with the post (the "Update" button of the editor), in the classic editor and in the block editor. The framework checks its own nonce and <code>current_user_can( 'edit_post', $post_id )</code>, and saves only the defined fields, each sanitized by its type (see <a href="fields.html#fields-sanitize">7.5</a>). Fields with sub fields (group, fieldset, tab, accordion) are saved as nested arrays below their id.</p>
+<p>Two field types exist only in metaboxes: <code>attached</code> (files attached to the post) and <code>meta</code> (shows the value of another post meta key, read only).</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="options.html"><span>Previous</span>4. Options page</a><a class="pager-next" rel="next" href="values.html"><span>Next</span>6. Reading the values</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>12. Fields: editors and typography – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li><a href="ref-choices.html">9. Fields: choices</a></li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li class="is-current"><a href="ref-editors.html" aria-current="page">12. Fields: editors and typography</a>
+      <ul class="toc-sections">
+        <li><a href="#f-editor">12.1 editor</a></li>
+        <li><a href="#f-ace_editor">12.2 ace_editor</a></li>
+        <li><a href="#f-typography">12.3 typography</a></li>
+      </ul>
+    </li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part II – Reference <span aria-hidden="true">›</span> <span aria-current="page">12. Fields: editors and typography</span></nav>
+<section class="top" id="ref-editors">
+<h1>12. Fields: editors and typography</h1>
+<p class="lead"><code>editor</code>, <code>ace_editor</code> and <code>typography</code>.</p>
+
+<h2 id="f-editor">12.1 editor</h2>
+<p>A rich text editor: the TinyMCE editor of WordPress (with the "Visual" and "Text" tabs and the media button), or the small Trumbowyg editor.</p>
+<div class="figs">
+<figure><a href="img/field-editor_tinymce.png"><img src="img/field-editor_tinymce.png" alt="TinyMCE editor" loading="lazy"></a><figcaption><code>'editor' =&gt; 'tinymce'</code> (default).</figcaption></figure>
+<figure><a href="img/field-editor_trumbowyg.png"><img src="img/field-editor_trumbowyg.png" alt="Trumbowyg editor" loading="lazy"></a><figcaption><code>'editor' =&gt; 'trumbowyg'</code>.</figcaption></figure>
+</div>
+<pre><code>array(
+	'id'     => 'footer_text',
+	'type'   => 'editor',
+	'title'  => 'Footer text',
+	'editor' => 'tinymce',    // or 'trumbowyg'
+),</code></pre>
+<p>Editors work inside groups and repeaters too; every copy gets its own id.</p>
+<p><strong>Saved value:</strong> HTML, limited to the HTML allowed in posts (<code>wp_kses()</code>). On the front end: <code>echo wp_kses_post( wpautop( $value ) );</code> (like the post editor, TinyMCE may save paragraphs as line breaks; <code>wpautop()</code> turns them into <code>&lt;p&gt;</code>).</p>
+
+<h2 id="f-ace_editor">12.2 ace_editor</h2>
+<p>A code editor (ACE) with syntax highlighting, e.g. for CSS, JavaScript or HTML snippets.</p>
+<figure><a href="img/field-ace.png"><img src="img/field-ace.png" alt="ACE code editor" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th><code>options</code> key</th><th>Default</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>mode</code></td><td><code>'ace/mode/javascript'</code></td><td class="wrap">Language: <code>'ace/mode/css'</code>, <code>'ace/mode/html'</code>, <code>'ace/mode/php'</code>, <code>'ace/mode/json'</code> …</td></tr>
+    <tr><td><code>theme</code></td><td><code>'ace/theme/chrome'</code></td><td class="wrap">Color theme of the editor.</td></tr>
+    <tr><td><code>showGutter</code>, <code>showPrintMargin</code></td><td><code>true</code></td><td class="wrap">Line numbers, print margin.</td></tr>
+    <tr><td><code>enableBasicAutocompletion</code>, <code>enableLiveAutocompletion</code>, <code>enableSnippets</code></td><td><code>true</code></td><td class="wrap">Autocompletion and snippets.</td></tr>
+  </tbody>
+</table></div>
+<p>Every other ACE option can be passed in <code>options</code> as well. The height is set with <code>attributes</code>:</p>
+<pre><code>array(
+	'id'         => 'custom_css',
+	'type'       => 'ace_editor',
+	'title'      => 'Custom CSS',
+	'options'    => array( 'mode' => 'ace/mode/css' ),
+	'attributes' => array( 'style' => 'height: 200px; max-width: 700px;' ),
+),</code></pre>
+<p><strong>Saved value:</strong> the code as typed.</p>
+<div class="callout danger"><p><span class="label">Not sanitized:</span> the value is saved as it is (only slashes are removed), so the field can hold any code. Only give it to trusted administrators (the default <code>capability</code> <code>manage_options</code>), and output it in the right context, e.g. CSS with <code>wp_strip_all_tags()</code> inside a <code>&lt;style&gt;</code> element. Never print it unescaped into HTML.</p></div>
+
+<h2 id="f-typography">12.3 typography</h2>
+<p>Font settings in one field: family (web safe fonts and Google Fonts), variant, size, line height and color, with an optional preview.</p>
+<figure><a href="img/field-typography.png"><img src="img/field-typography.png" alt="Typography field with font family, variant, size, line height, color and preview" loading="lazy"></a></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>default</code></td><td class="wrap">Array with <code>family</code>, <code>variant</code>, <code>size</code>, <code>height</code>, <code>color</code>.</td></tr>
+    <tr><td><code>preview</code></td><td class="wrap"><code>true</code>: show a preview text in the chosen font.</td></tr>
+    <tr><td><code>preview_text</code></td><td class="wrap">Text of the preview.</td></tr>
+    <tr><td><code>variant</code></td><td class="wrap"><code>false</code>: no variant select.</td></tr>
+    <tr><td><code>chosen</code></td><td class="wrap"><code>false</code>: plain selects instead of the searchable Chosen selects.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'           => 'body_font',
+	'type'         => 'typography',
+	'title'        => 'Body font',
+	'preview'      => true,
+	'preview_text' => 'The quick brown fox jumps over the lazy dog',
+	'default'      => array(
+		'family'  => 'Arial',
+		'variant' => 'regular',
+		'size'    => 16,
+		'height'  => 20,
+		'color'   => '#333333',
+	),
+),</code></pre>
+<p><strong>Saved value:</strong> an array with the keys <code>family</code>, <code>variant</code>, <code>size</code> (px), <code>height</code> (px), <code>color</code> and <code>font</code> (the kind of the family, <code>'websafe'</code> or <code>'google'</code>). The preview in the admin loads Google Fonts from Google; loading the font on the front end is up to your theme or plugin.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="ref-media.html"><span>Previous</span>11. Fields: media</a><a class="pager-next" rel="next" href="ref-layout.html"><span>Next</span>13. Fields: groups and layout</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

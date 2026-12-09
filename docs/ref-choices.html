@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>9. Fields: choices – Exopite Simple Options Framework</title>
+<link rel="stylesheet" href="assets/doku.css">
+<script src="assets/jquery-4.0.0.min.js" defer></script>
+<script src="assets/doku.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to the content</a>
+<div class="layout">
+
+<header class="page-header">
+  <p class="doc-title"><a href="index.html">Exopite Simple Options Framework</a></p>
+  <p class="header-links"><span class="version">Version 20261209</span> <a href="https://github.com/JoeSz/Exopite-Simple-Options-Framework">GitHub</a></p>
+  <button type="button" class="toc-toggle" aria-controls="toc" aria-expanded="false" hidden>Menu</button>
+</header>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-home"><a href="index.html">Start</a></p>
+  <p class="toc-part">Part I – Guide</p>
+  <ul class="toc-chapters">
+    <li><a href="overview.html">1. Overview</a></li>
+    <li><a href="install.html">2. Installation</a></li>
+    <li><a href="quickstart.html">3. Quick start</a></li>
+    <li><a href="options.html">4. Options page</a></li>
+    <li><a href="metabox.html">5. Metabox</a></li>
+    <li><a href="values.html">6. Reading the values</a></li>
+    <li><a href="fields.html">7. Common field keys</a></li>
+  </ul>
+  <p class="toc-part">Part II – Reference</p>
+  <ul class="toc-chapters">
+    <li><a href="ref-inputs.html">8. Fields: text and numbers</a></li>
+    <li class="is-current"><a href="ref-choices.html" aria-current="page">9. Fields: choices</a>
+      <ul class="toc-sections">
+        <li><a href="#f-checkbox">9.1 checkbox</a></li>
+        <li><a href="#f-switcher">9.2 switcher</a></li>
+        <li><a href="#f-radio">9.3 radio</a></li>
+        <li><a href="#f-select">9.4 select</a></li>
+        <li><a href="#f-button_bar">9.5 button_bar</a></li>
+        <li><a href="#f-tap_list">9.6 tap_list</a></li>
+        <li><a href="#f-image_select">9.7 image_select</a></li>
+      </ul>
+    </li>
+    <li><a href="ref-colors.html">10. Fields: colors and dates</a></li>
+    <li><a href="ref-media.html">11. Fields: media</a></li>
+    <li><a href="ref-editors.html">12. Fields: editors and typography</a></li>
+    <li><a href="ref-layout.html">13. Fields: groups and layout</a></li>
+    <li><a href="ref-content.html">14. Fields: content, buttons, backup</a></li>
+  </ul>
+  <p class="toc-part">Part III – Development</p>
+  <ul class="toc-chapters">
+    <li><a href="hooks.html">15. Hooks</a></li>
+    <li><a href="security.html">16. Security</a></li>
+    <li><a href="development.html">17. Development</a></li>
+  </ul>
+</nav>
+
+<main id="content">
+<nav class="breadcrumb" aria-label="You are here"><a href="index.html">Start</a> <span aria-hidden="true">›</span> Part II – Reference <span aria-hidden="true">›</span> <span aria-current="page">9. Fields: choices</span></nav>
+<section class="top" id="ref-choices">
+<h1>9. Fields: choices</h1>
+<p class="lead"><code>checkbox</code>, <code>switcher</code>, <code>radio</code>, <code>select</code>, <code>button_bar</code>, <code>tap_list</code> and <code>image_select</code>. The choices are an array <code>'options' =&gt; array( 'value' =&gt; 'Label' )</code>; the saved value is the key.</p>
+
+<h2 id="f-checkbox">9.1 checkbox</h2>
+<p>A single checkbox with a label.</p>
+<div class="figs">
+<figure><a href="img/field-checkbox.png"><img src="img/field-checkbox.png" alt="Checkbox" loading="lazy"></a><figcaption>Default style.</figcaption></figure>
+<figure><a href="img/field-checkbox_fancy.png"><img src="img/field-checkbox_fancy.png" alt="Fancy checkbox" loading="lazy"></a><figcaption><code>'style' =&gt; 'fancy'</code>.</figcaption></figure>
+</div>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>label</code></td><td class="wrap">Text next to the box (HTML allowed).</td></tr>
+    <tr><td><code>style</code></td><td class="wrap"><code>'fancy'</code> for a larger, styled box.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'show_logo',
+	'type'    => 'checkbox',
+	'title'   => 'Logo',
+	'label'   => 'Show the logo',
+	'default' => 'yes',
+),</code></pre>
+<p><strong>Saved value:</strong> <code>'yes'</code> or <code>'no'</code>. In a dependency the checkbox counts as <code>true</code> / <code>false</code>.</p>
+
+<h2 id="f-switcher">9.2 switcher</h2>
+<p>An on / off switch; the same as a checkbox with another look.</p>
+<figure><a href="img/field-switcher.png"><img src="img/field-switcher.png" alt="Switcher" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'enabled',
+	'type'    => 'switcher',
+	'title'   => 'Enabled',
+	'label'   => 'Show the dependent field',
+	'default' => 'no',
+),</code></pre>
+<p><strong>Saved value:</strong> <code>'yes'</code> or <code>'no'</code>.</p>
+
+<h2 id="f-radio">9.3 radio</h2>
+<div class="figs">
+<figure><a href="img/field-radio.png"><img src="img/field-radio.png" alt="Radio buttons" loading="lazy"></a><figcaption>Default style.</figcaption></figure>
+<figure><a href="img/field-radio_fancy.png"><img src="img/field-radio_fancy.png" alt="Fancy radio buttons" loading="lazy"></a><figcaption><code>'style' =&gt; 'fancy'</code>.</figcaption></figure>
+</div>
+<pre><code>array(
+	'id'      => 'size',
+	'type'    => 'radio',
+	'title'   => 'Size',
+	'options' => array(
+		'small' => 'Small',
+		'large' => 'Large',
+	),
+	'default' => 'small',
+	'style'   => 'fancy',    // Optional.
+),</code></pre>
+<p><strong>Saved value:</strong> the key of the chosen option.</p>
+
+<h2 id="f-select">9.4 select</h2>
+<p>A drop-down list, also with multiple choice and with options from WordPress (pages, posts, users …).</p>
+<div class="figs">
+<figure><a href="img/field-select.png"><img src="img/field-select.png" alt="Select" loading="lazy"></a><figcaption>Static options.</figcaption></figure>
+<figure><a href="img/field-select_multi-filled.png"><img src="img/field-select_multi-filled.png" alt="Multiple select with two chosen values" loading="lazy"></a><figcaption>Multiple choice with Chosen.</figcaption></figure>
+</div>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>options</code></td><td class="wrap">Static options: <code>array( 'value' =&gt; 'Label' )</code>.</td></tr>
+    <tr><td><code>query</code></td><td class="wrap">Options from WordPress instead, see below.</td></tr>
+    <tr><td><code>default_option</code></td><td class="wrap">First, empty entry, e.g. <code>'- select a page -'</code>.</td></tr>
+    <tr><td><code>class</code></td><td class="wrap"><code>'chosen'</code>: a searchable select (jQuery Chosen), useful for long lists and multiple choice.</td></tr>
+    <tr><td><code>attributes</code></td><td class="wrap"><code>array( 'multiple' =&gt; 'multiple' )</code> for multiple choice.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>// Static options, multiple choice with Chosen.
+array(
+	'id'         => 'fruits',
+	'type'       => 'select',
+	'title'      => 'Fruits',
+	'class'      => 'chosen',
+	'attributes' => array( 'multiple' => 'multiple', 'style' => 'width: 300px;' ),
+	'options'    => array(
+		'a' => 'Apple',
+		'b' => 'Banana',
+		'c' => 'Cherry',
+	),
+),
+
+// Options from WordPress.
+array(
+	'id'             => 'page',
+	'type'           => 'select',
+	'title'          => 'Page',
+	'query'          => array(
+		'type' => 'pages',                                // See the table.
+		'args' => array( 'orderby' => 'title', 'order' => 'ASC' ),
+	),
+	'default_option' => '- select a page -',
+),</code></pre>
+<div class="tbl"><table>
+  <thead><tr><th><code>query['type']</code></th><th class="wrap">Options (value =&gt; label)</th></tr></thead>
+  <tbody>
+    <tr><td><code>pages</code>, <code>posts</code></td><td class="wrap">ID =&gt; title. <code>args</code> are passed to <code>get_pages()</code> / <code>get_posts()</code>.</td></tr>
+    <tr><td><code>categories</code></td><td class="wrap">term id =&gt; name, <code>get_categories( args )</code>.</td></tr>
+    <tr><td><code>tags</code></td><td class="wrap">term id =&gt; name, <code>get_terms()</code>; another taxonomy with <code>'args' =&gt; array( 'taxonomies' =&gt; 'my_tax' )</code>.</td></tr>
+    <tr><td><code>menus</code></td><td class="wrap">term id =&gt; name of the navigation menus.</td></tr>
+    <tr><td><code>post_types</code></td><td class="wrap">post type =&gt; post type, <code>get_post_types( args )</code>.</td></tr>
+    <tr><td><code>users</code></td><td class="wrap"><code>query['key']</code> =&gt; <code>query['value']</code> of every user (defaults <code>ID</code> and <code>user_login</code>), <code>get_users( args )</code>.</td></tr>
+    <tr><td><code>callback</code></td><td class="wrap">Your function: <code>'function' =&gt; callable</code>, called with <code>( $args, $post )</code> (the post in a metabox); returns <code>array( value =&gt; label )</code>.</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Saved value:</strong> the key of the chosen option; with <code>multiple</code> an array of keys (an empty string if nothing is chosen).</p>
+
+<h2 id="f-button_bar">9.5 button_bar</h2>
+<p>Radio buttons that look like a group of buttons.</p>
+<figure><a href="img/field-button_bar.png"><img src="img/field-button_bar.png" alt="Button bar" loading="lazy"></a></figure>
+<pre><code>array(
+	'id'      => 'align',
+	'type'    => 'button_bar',
+	'title'   => 'Alignment',
+	'options' => array(
+		'left'   => 'Left',
+		'center' => 'Center',
+		'right'  => 'Right',
+	),
+	'default' => 'center',
+),</code></pre>
+<p><strong>Saved value:</strong> the key of the chosen button.</p>
+
+<h2 id="f-tap_list">9.6 tap_list</h2>
+<p>A list of options to tap: several choices (checkboxes), or one with <code>'radio' =&gt; true</code>.</p>
+<div class="figs">
+<figure><a href="img/field-tap_list.png"><img src="img/field-tap_list.png" alt="Tap list with checkboxes" loading="lazy"></a><figcaption>Several choices.</figcaption></figure>
+<figure><a href="img/field-tap_list_radio.png"><img src="img/field-tap_list_radio.png" alt="Tap list with radio buttons" loading="lazy"></a><figcaption><code>'radio' =&gt; true</code>.</figcaption></figure>
+</div>
+<pre><code>array(
+	'id'      => 'colors',
+	'type'    => 'tap_list',
+	'title'   => 'Colors',
+	'options' => array(
+		'red'   => 'Red',
+		'green' => 'Green',
+		'blue'  => 'Blue',
+	),
+	// 'radio' => true,    // Only one choice.
+),</code></pre>
+<p><strong>Saved value:</strong> an array of keys; with <code>radio</code> one key.</p>
+
+<h2 id="f-image_select">9.7 image_select</h2>
+<p>Choices shown as images (or as text boxes), e.g. for layouts.</p>
+<figure><a href="img/field-image_select.png"><img src="img/field-image_select.png" alt="Image select with text boxes" loading="lazy"></a><figcaption>With <code>'text_select' =&gt; true</code>.</figcaption></figure>
+<div class="tbl"><table>
+  <thead><tr><th>Key</th><th class="wrap">Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>options</code></td><td class="wrap"><code>array( 'value' =&gt; 'image URL' )</code>, or <code>array( 'value' =&gt; 'Text' )</code> with <code>text_select</code>.</td></tr>
+    <tr><td><code>text_select</code></td><td class="wrap"><code>true</code>: show the labels as text boxes instead of images.</td></tr>
+    <tr><td><code>radio</code></td><td class="wrap"><code>true</code>: one choice (radio buttons); default: several (checkboxes).</td></tr>
+    <tr><td><code>layout</code></td><td class="wrap"><code>'vertical'</code>: one below the other; default horizontal.</td></tr>
+  </tbody>
+</table></div>
+<pre><code>array(
+	'id'      => 'layout',
+	'type'    => 'image_select',
+	'title'   => 'Layout',
+	'radio'   => true,
+	'options' => array(
+		'left'  => plugins_url( 'img/layout-left.png', __FILE__ ),
+		'right' => plugins_url( 'img/layout-right.png', __FILE__ ),
+	),
+	'default' => 'left',
+),</code></pre>
+<p><strong>Saved value:</strong> with <code>radio</code> one key, else an array of keys.</p>
+</section>
+
+<nav class="pager" aria-label="Chapters"><a class="pager-prev" rel="prev" href="ref-inputs.html"><span>Previous</span>8. Fields: text and numbers</a><a class="pager-next" rel="next" href="ref-colors.html"><span>Next</span>10. Fields: colors and dates</a></nav>
+<p class="page-footer">Exopite Simple Options Framework documentation · version 20261209 · as of 2026-12-09 · screenshots from the example plugin (exopite-simple-options-example).</p>
+</main>
+</div>
+</body>
+</html>

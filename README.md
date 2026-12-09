@@ -5,7 +5,8 @@ Lightweight, easy to use Option Framework for WordPress Plugins and Themes and a
 ## Fast, easy and lightweight option/metabox form generator.
 
 - Author: Joe Szalai and raoabid
-- Version: 20261208
+- Version: 20261209
+- Documentation: `docs/index.html` in this repository (HTML, with screenshots of every field type)
 - Plugin URL: https://joe.szalai.org/exopite/exopite-simple-options-framework/
 - GitHub URL: https://github.com/JoeSz/Exopite-Simple-Options-Framework
 - Author URL: https://joe.szalai.org
@@ -399,32 +400,42 @@ For rules over several fields use the filter `exopite_sof_sanitize_value` (one f
 
 ### HOOKS
 
+All hooks with their arguments and examples: see the documentation, chapter "Hooks" (`docs/hooks.html`). `{id}` is the id of the form, `{type}` is `menu` or `metabox`.
+
 #### Filters
-* exopite_sof_config (config)
-* exopite_sof_options (fields)
+* exopite_sof_config_{id} (config)
+* exopite_sof_options_{id} (fields)
+* exopite_sof_filter_config_default_menu_array (defaults)
+* exopite_sof_filter_config_default_metabox_array (defaults)
 * exopite_sof_menu_get_options (options, unique)
-* exopite_sof_save_options (valid, unique)
-* exopite_sof_save_menu_options (valid, unique)
-* exopite_sof_save_meta_options (valid, unique)
+* exopite-simple-options-framework-meta-get-options (meta_options, unique, post_id)
+* exopite_sof_field_value (value, unique, options, field)
+* exopite_sof_add_field (output, field, config)
 * exopite_sof_sanitize_value (clean_value, dirty_value, field, config)
-* exopite_sof_add_field (output, field, config )
-* exopite_sof_meta_get_options (meta_options, unique, post_id )
+* exopite_sof_save_options (values, unique, post_id)
+* exopite_sof_save_menu_options (values, unique)
+* exopite_sof_save_meta_options (values, unique, post_id)
+* exopite_sof_import_options (values, unique)
 * exopite_sof_url (url, path) URL of the framework assets, e.g. if the framework is loaded from outside ABSPATH
+* get_exopite_sof_option (options, option_slug, default)
+* exopite_sof_title_language_notice (language)
+* exopite_sof_websafe_fonts (fonts), exopite_sof_websafe_fonts_variants (variants)
+* exopite_sof_active_multilang_plugins (plugins), exopite_sof_special_multilang_plugins (plugins), exopite_sof_language_defaults (languages)
 
 #### Actions
-* exopite_sof_do_save_options (valid, unique)
-* exopite_sof_do_save_menu_options (value, unique)
-* exopite_sof_do_save_meta_options (valid, unique, post_id)
+* exopite_sof_loaded (file)
+* exopite_sof_do_save_options (values, unique, post_id)
+* exopite_sof_do_save_menu_options (values, unique)
+* exopite_sof_do_save_meta_options (values, unique, post_id)
 * exopite_sof_before_generate_field (field, config)
 * exopite_sof_before_add_field (field, config)
 * exopite_sof_after_generate_field (field, config)
 * exopite_sof_after_add_field (field, config)
-* exopite_sof_form_menu_before (unique)
-* exopite_sof_form_meta_before (unique)
+* exopite_simple_options_framework_form_{type}_before
+* exopite_sof_form_{type}_after
 * exopite_sof_display_page_header (config)
 * exopite_sof_display_page_footer (config)
-* exopite_sof_form_menu_after (unique)
-* exopite_sof_form_meta_after (unique)
+* exopite_sof_typography_family (family, field)
 
 ### BUILD (development only)
 
