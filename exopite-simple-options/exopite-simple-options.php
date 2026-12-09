@@ -7,7 +7,7 @@
  * Requires at least: 5.0
  * Requires PHP:      8.2
  * Author:            Joe Szalai
- * Author URI:        https://joe.szalai.org
+ * Author URI:        https://www.joeszalai.org
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       exopite-sof

@@ -4,6 +4,7 @@
 * Fix: changes made in the filter exopite_sof_save_options were lost on saving; exopite_sof_save_menu_options and exopite_sof_save_meta_options (and their actions) now get the filtered values
 * New HTML documentation in docs/ (guide, reference of every field type with screenshots, hooks, security, development), built from docs/_src; screenshot script docs/_src/screenshots.mjs
 * README: hook list with the real hook names (exopite_sof_config_{id}, exopite_sof_options_{id}, meta and form hooks) and the missing hooks, link to the documentation
+* README: example config without syntax errors ('options' => 'simple', correct comments, init hook), current link to the WordPress Plugin Boilerplate Tutorial, new screenshots, known issues, typos
 
 = 20261208 - 2026-12-08 =
 * Fix: image field: no PHP warning and no broken preview if the saved image was deleted or is not in the media library (from PR #40)

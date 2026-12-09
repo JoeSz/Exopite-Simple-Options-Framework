@@ -7,24 +7,24 @@ Lightweight, easy to use Option Framework for WordPress Plugins and Themes and a
 - Author: Joe Szalai and raoabid
 - Version: 20261209
 - Documentation: https://joesz.github.io/Exopite-Simple-Options-Framework/ (with screenshots of every field type; sources in `docs/`)
-- Plugin URL: https://joe.szalai.org/exopite/exopite-simple-options-framework/
+- Plugin URL: https://www.joeszalai.org/wordpress-plugins/exopite-simple-options-framework/
 - GitHub URL: https://github.com/JoeSz/Exopite-Simple-Options-Framework
-- Author URL: https://joe.szalai.org
+- Author URL: https://www.joeszalai.org
 - License: GNU General Public License v3 or later
 - License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
 ### DESCRIPTION
 
 WHY?
-I need someting fast, easy and lightweight to generate option page and/or metabox for my plugins, themes and/or post types.
+I need something fast, easy and lightweight to generate option page and/or metabox for my plugins, themes and/or post types.
 
-I also love to create/code to have fun and leary every day someting new.
+I also love to create/code to have fun and learn every day something new.
 
 This framework not designed to work on mobiles. It is however working except sorting (https://caniuse.com/#feat=dragndrop) and chosen dropdown (only design, the dropdown still working).
 I do not think that plugin or theme will be managed on mobile devices, tons of settings create a very loooong page in mobile, which - in my opinion -
 already make unuseable in mobile devices.
 
-For my theme I used to use CodeStar Framework, so I created similarly. Unfortunately CodeStar Framework based on static class, can not initialize multiple times and this is required for plugns. <br>
+For my theme I used to use CodeStar Framework, so I created similarly. Unfortunately CodeStar Framework based on static class, can not initialize multiple times and this is required for plugins. <br>
 (Ps. the new CodeStar (2.x) can be used multiple times, but only Options Frameworks are free.)
 
 ### FEATURES
@@ -97,13 +97,13 @@ You can disable this with `'multilang' => false` option.
 
 > ### NOTE
 >
-> The Framework still in development stage. <br />
-> Documentation is still in-progress.
+> The full documentation (every configuration key, every field type with a screenshot, hooks, security) is at
+> https://joesz.github.io/Exopite-Simple-Options-Framework/
 >
-> The Framework based on some CodeStar Framework, MetaBox.io code and design. The fields configs desgin also based on CodeStar Framework.
+> The Framework based on some CodeStar Framework, MetaBox.io code and design. The fields configs design also based on CodeStar Framework.
 
 #### Why did we add options to save meta as "simple"
-Simple options is stored az induvidual meta key, value pair, otherwise it is stored in an array.
+Simple options is stored as individual meta key, value pair, otherwise it is stored in an array.
 
 I implemented this option because it is possible to search in serialized (array) post meta:
 - https://wordpress.stackexchange.com/questions/16709/meta-query-with-meta-values-as-serialize-arrays
@@ -254,59 +254,46 @@ The `exopite-simple-options-example` folder is a small plugin that uses the fram
 
 Older plugins may still contain their own copy of the framework (`require_once .../exopite-simple-options-framework-class.php`). They keep working. If such a copy is loaded before the framework plugin, that copy is used for every plugin on the site and administrators see a notice with its path and version. Remove the bundled copy from those plugins and switch them to the pattern above.
 
-#### More examples (older, with the bundled framework):
-https://github.com/JoeSz/WordPress-Plugin-Boilerplate-Tutorial/blob/ac49982cd61737a214a3b6a25b387034a9709321/plugin-name/admin/class-plugin-name-admin.php#L152
+#### More examples
 
-#### Example:
-#####
-You could download, install and activate https://github.com/JoeSz/WordPress-Plugin-Boilerplate-Tutorial plugin, then you will see all the options and how to use them.
+The [WordPress Plugin Boilerplate Tutorial](https://github.com/JoeSz/WordPress-Plugin-Boilerplate-Tutorial) plugin uses the framework plugin too: download, install and activate it, then you will see many options and how to use them (`plugin-name/admin/class-plugin-name-admin.php`, and the files in `plugin-name/tutorials/`).
 
-##### Crete a menu or meta
+##### Create a menu and a metabox
 ```php
+// In your plugin or theme, hooked to 'init' (see above).
+
 /**
- * Create a submenu page under Plugins.
- * Framework also add "Settings" to your plugin in plugins list.
- * @link https://github.com/JoeSz/Exopite-Simple-Options-Framework
+ * An options page below Plugins.
+ * The framework also adds "Settings" to your plugin in the plugin list.
  */
 $config_submenu = array(
-    'type'              => 'menu',                          // Required, menu or metabox
-    'id'                => $this->plugin_name,              // Required, meta box id,
-                                                            // unique per page, to save:
-                                                            // get_option( id )
-    'parent'            => 'plugins.php',                   // Required, sub page to your options page
-    'submenu'           => true,                            // Required for submenu
-    'title'             => 'Demo Admin Page',               // The name in the WordPress menu and the title of the Option page
-    'option_title'      => 'Demo Admin Page',               // The title of the Option page, this will override 'title'
-    'menu_title'        => 'Title of the menu page'
-    'capability'        => 'manage_options',                // The capability needed to view the page
-    'plugin_basename'   =>  plugin_basename( plugin_dir_path( __DIR__ ) . $this->plugin_name . '.php' ),
-    // 'tabbed'            => false,                        // is tabbed or not
-                                                            // Note: if only one section then
-                                                            // Tabs are disabled.
-    // 'multilang'         => false                         // Disable mutilang support, default: true
-
+    'type'            => 'menu',                // Required: "menu" or "metabox".
+    'id'              => 'my_plugin_options',   // Required: option name, get_option( id ).
+    'submenu'         => true,                  // true: sub menu of 'parent'.
+    'parent'          => 'plugins.php',         // Parent menu of the sub menu page.
+    'title'           => 'Demo Admin Page',     // Title of the page; in a sub menu also the menu text.
+    'option_title'    => 'Demo Admin Page',     // Heading of the form, overrides 'title'.
+    'menu_title'      => 'Demo Admin Page',     // Menu text of a top level page ('submenu' => false).
+    'capability'      => 'manage_options',      // The capability needed to view and save the page.
+    'plugin_basename' => plugin_basename( __FILE__ ), // Your main plugin file: adds the "Settings" link.
+    // 'tabbed'       => false,                 // Tabs or not, default true. With only one section there are no tabs.
+    // 'multilang'    => false,                 // Values per language or not, default true.
 );
 
 /*
- * To add a metabox.
- * This normally go to your functions.php or another hook
+ * A metabox for posts and pages.
  */
 $config_metabox = array(
-    /*
-     * METABOX
-     */
-    'type'              => 'metabox',
-    'id'                => $this->plugin_name . '-meta',
-    'post_types'        => array( 'post', 'page' )    // Post types to display meta box
-    'context'           => 'advanced',
-    'priority'          => 'default',
-    'title'             => 'Demo Metabox',
-    'capability'        => 'edit_posts',              // The capability needed to view the page
-    // 'tabbed'            => false,                  // Add tabs or not, default true
-    // 'simple'            => true,                   // Save post meta as simple insted of an array, default false
-    // 'multilang'         => true,                   // Multilang support, required for ONLY qTranslate-X and WP Multilang
-                                                      // for WPML and Polilang leave it in default.
-                                                      // default: false
+    'type'       => 'metabox',                  // Required.
+    'id'         => 'my_plugin_meta',           // Required: post meta key.
+    'post_types' => array( 'post', 'page' ),    // Post types to display the metabox.
+    'context'    => 'advanced',                 // normal, advanced or side.
+    'priority'   => 'default',
+    'title'      => 'Demo Metabox',
+    'capability' => 'edit_posts',               // The capability needed to save the values.
+    // 'tabbed'  => false,                      // Tabs or not, default true.
+    // 'options' => 'simple',                   // Save every field as its own post meta key instead of an array.
+    // 'multilang' => true,                     // Only for qTranslate-X and WP Multilang (WPML and Polylang: leave it off).
 );
 
 $fields[] = array(
@@ -351,33 +338,33 @@ $metabox_panel = new Exopite_Simple_Options_Framework( $config_metabox, $fields 
 * for "menu" use:
 Eg.:
 ```php
-$my_options = get_option( 'my-plugin-slug', array() );
-if ( ! empty( $my_options[ $current_lang ]['my-option-name'] ) ) {
+$my_options = get_option( 'my_plugin_options', array() );
+if ( ! empty( $my_options[ $current_lang ]['unique_id_1'] ) ) {      // With 'multilang' => true (default).
     // code...
 }
 ```
 OR
 ```php
 // Detect language automatically.
-$my_options = get_exopite_sof_option( 'my-plugin-slug', array() ); // array() instead of false before the first save.
-if ( ! empty( $my_options['my-option-name'] ) ) {
+$my_options = get_exopite_sof_option( 'my_plugin_options', array() ); // array() instead of false before the first save.
+if ( ! empty( $my_options['unique_id_1'] ) ) {
     // code...
 }
 ```
 You can check if you get the right options with:
 ```php
-var_export( $my_options, true );
+var_export( $my_options );
 ```
 
 * for "meta" use:
 ```php
-$my_meta_options = get_post_meta( get_the_ID(), 'my-plugin-slug', true ); // array
+$my_meta_options = get_post_meta( get_the_ID(), 'my_plugin_meta', true ); // array
 // -- OR as simple --
-$my_meta_options = get_post_meta( get_the_ID(), 'my-option-name', true ); // as single, type mixed
+$my_meta_options = get_post_meta( get_the_ID(), 'unique_id_1', true );    // as single, type mixed
 ```
 
-![](assets/screenshot-5.jpg)
-![](assets/screenshot-3.png)
+![Options page with tabs](docs/img/options-page.png)
+![Metabox with tabs](docs/img/metabox-exopite_sof_example_meta.png)
 
 ### SANITIZE / VALIDATE A FIELD
 
@@ -396,7 +383,7 @@ array(
 ),
 ```
 
-For rules over several fields use the filter `exopite_sof_sanitize_value` (one field) or `exopite_sof_save_options` (all values of the form before they are saved). The framework shows no error message for an invalid value: return the old or an empty value instead.
+For rules over several fields use the filter `exopite_sof_sanitize_value` (one field) or `exopite_sof_save_options` (all values of the form before they are saved). The framework shows no error message for an invalid value: return an empty or a fallback value instead.
 
 ### HOOKS
 
@@ -450,18 +437,22 @@ The script is `tools/build.js` (terser for JS, clean-css for CSS). Vendored libr
 
 ### TODOS/KNOWN ISSUES
 
+* An options page is saved through WordPress' `options.php`, which requires `manage_options`. For a page with a lower `capability` add the filter `option_page_capability_{id}` and return that capability (see the documentation, chapter "Options page").
+* A metabox is shown to every user who can edit the post; its `capability` only limits saving.
+* `color_wp` (WordPress color picker) does not work inside a repeater group; use `color` there.
+* The required configuration keys are not checked; only `type` and `id` are needed, every other key has a default.
 
 ### CHANGELOG
 See [Changelog](changelog.md)
 
 ### LICENSE DETAILS
 
-The GPL license of Sticky anything without cloning it grants you the right to use, study, share (copy), modify and (re)distribute the software, as long as these license terms are retained.
+The GPL license of Exopite Simple Options Framework grants you the right to use, study, share (copy), modify and (re)distribute the software, as long as these license terms are retained.
 
-### DISCLAMER
+### DISCLAIMER
 
 NO WARRANTY OF ANY KIND! USE THIS SOFTWARES AND INFORMATIONS AT YOUR OWN RISK!
-[READ DISCLAMER.TXT!](https://www.joeszalai.org/disclaimer/)
+[READ DISCLAIMER!](https://www.joeszalai.org/disclaimer/)
 License: GNU General Public License v3
 
 [![forthebadge](http://forthebadge.com/images/badges/built-by-developers.svg)](http://forthebadge.com) [![forthebadge](http://forthebadge.com/images/badges/for-you.svg)](http://forthebadge.com)
@@ -469,7 +460,7 @@ License: GNU General Public License v3
 SUPPORT/UPDATES/CONTRIBUTIONS
 -----------------------------
 
-If you use my program(s), I would **greatly appreciate it if you kindly give me some suggestions/feedback**. If you solve some issue or fix some bugs or add a new feature, please share with me or mke a pull request. (But I don't have to agree with you or necessarily follow your advice.)<br/>
+If you use my program(s), I would **greatly appreciate it if you kindly give me some suggestions/feedback**. If you solve some issue or fix some bugs or add a new feature, please share with me or make a pull request. (But I don't have to agree with you or necessarily follow your advice.)<br/>
 **Before open an issue** please read the readme (if any :) ), use google and your brain to try to solve the issue by yourself. After all, Github is for developers.<br/>
 My **updates will be irregular**, because if the current stage of the program fulfills all of my needs or I do not encounter any bugs, then I have nothing to do.<br/>
 **I provide no support.** I wrote these programs for myself. For fun. For free. In my free time. It does not have to work for everyone. However, that does not mean that I do not want to help.<br/>
